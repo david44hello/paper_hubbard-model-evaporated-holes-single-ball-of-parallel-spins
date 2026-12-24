@@ -1,0 +1,957 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=2.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Evaporated Holes in the Strongly Repulsive Hubbard Model Live Alone, Each in Its Own Ball of Parallel Spins},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prob}{\mathbf{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\sD}{\mathsf{d}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sH}{\mathsf{H}}
+\newcommand{\sh}{\mathsf{h}}
+\newcommand{\sM}{\mathfrak{M}}
+\newcommand{\sfF}{\mathsf F}
+\newcommand{\sfM}{\mathsf M}
+\newcommand{\sfN}{\mathsf N}
+\newcommand{\sfO}{\mathsf O}
+\newcommand{\sfV}{\mathsf V}
+\newcommand{\sJ}{\mathfrak J}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\vk}{\varkappa}
+\newcommand{\DD}{\mathfrak D}
+\DeclareMathOperator{\Pay}{Pay}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\sm}{s_{\rm m}}
+\newcommand{\sP}{s_{\rm p}}
+\newcommand{\bs}{\bar s}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\sF}{\mathsf{F}}
+\newcommand{\sL}{\mathsf{L}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\dd}{\,d}
+\newcommand{\lnorm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\nn}{\boldsymbol n}
+\newcommand{\pp}{{\boldsymbol p}}
+\newcommand{\be}{\bar e}
+\newcommand{\Dq}{\mathsf D}
+\DeclareMathOperator{\Per}{Per}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cF}{\mathcal{F}}
+\emergencystretch=1.5em
+\title[Evaporated holes in the Hubbard model live alone]{Evaporated Holes in the Strongly Repulsive Hubbard~Model Live Alone, Each in Its Own Ball of Parallel~Spins}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B26, 81V74, 35P15}
+\keywords{Hubbard model, infinite repulsion, magnetic polarons, Nagaoka ferromagnetism, ideal gas of holes, phase separation, positive temperature, Dirichlet eigenvalues, Li--Yau inequality, strongly correlated electrons}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25613199}{December 24, 2026, 20:14 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RTWPQ.XXTLW}{mathpreprints.org/RTWPQ.XXTLW}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider the Hubbard model on the square lattice ($d=2$) and on the simple cubic lattice ($d=3$), close to half filling, with a strong repulsion $U$, \emph{including $U=\infty$}, and the $t$--$J$ model with a small exchange energy $J$. In earlier papers it was proved that at a low doping $\delta$ heating first separates it into a phase with few holes, that is, missing electrons, and a phase that is rich in holes, and that the second phase disappears near a temperature $T_2(\delta)$, which is of the order $(\log\frac1\delta)^{-(d+2)/d}$ for $U=\infty$. Here we describe the system for $(1+\nu)\,T_2\le T\le M\,T_2$, with any fixed numbers $\nu>0$ and $M$. \emph{Nearly all holes are alone, and each of them carries its own ball of nearly parallel spins,} in a surrounding without magnetization. We find the radius of the ball to leading order. For $U=\infty$ the holes are nearly an ideal gas: we prove its equation of state, and on the scale of their distance the places of the holes have nearly the law of Poisson. The reason is an inequality for $n$ free fermions in a region of any shape with any directions of the spins. If the region costs its volume, then a single fermion in a ball has a smaller energy than any group of $n\ge2$, measured from $n$ times the energy per particle of a large region. So the activation energy in the density $\exp(-(D_d+o(1))\,a^{2/(d+2)}/T)$ of the phase with few holes, where $-a$ is the free energy per site without holes, is explicit now, $D_2=3.511\dots$ and $D_3=6.349\dots$. For parallel spins in two dimensions the inequality improves the bound of Li and Yau for the sum of the first $n$ Dirichlet eigenvalues in every bounded open set $O$ by $8.80\,n/\abs O$ to leading order in $n$. For $d=2$ the proof uses interval arithmetic. We do not compute how large $U$ and how small $T$ and $\delta$ must be.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/RTWPQ.XXTLW}{mathpreprints.org/RTWPQ.XXTLW} and \href{https://github.com/david44hello/paper_hubbard-model-evaporated-holes-single-ball-of-parallel-spins/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 20:14 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25613199}{doi:10.5281/zenodo.25613199} (latest \href{https://doi.org/10.5281/zenodo.25613198}{25613198}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hubbard-model-evaporated-holes-single-ball-of-parallel-spins/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}\label{v:sec:intro}
+\subsection{The model and the question}
+Let $d=2$ or $3$, let $\Lambda=(\Z/L\Z)^d$ with $L$ even and $N=L^d$ sites, and let
+\[
+ H=-\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)-J\sum_{\langle x,y\rangle}P_{xy}
+\]
+be the Hamiltonian of the $t$--$J$ model with $J\ge0$, restricted to the states without doubly occupied sites. $P_{xy}$ is the projection onto the singlet of two electrons at $x$ and $y$. The hopping amplitude is the unit of energy and temperature. \emph{For $J=0$ this is the Hubbard model with infinite repulsion.} The Hubbard model with a finite large repulsion $U$ is treated in Section~\ref{au:sec:gas}. Let $-a(J,T)$ be the free energy per site of the spins without holes, so $a(0,T)=T\log2$ and $\frac12(J+T)\le a(J,T)\le d(J+T)$.
+
+In \cite{U} it is proved that for small $J$ and $T$ the free energy per site is an affine function of the density $\delta$ of the holes, from nearly zero to nearly $\delta_*=\mathsf c_d\,a(J,T)^{d/(d+2)}$. So the system separates into a phase with few holes and a phase that is rich in holes, whose spins are nearly parallel. The density $\delta_-$ of the phase with few holes was found in \cite{W} for the $t$--$J$ model and for $U=\infty$, and in \cite{Y} for finite $U$. It is exponentially small in $a^{2/(d+2)}/T$. So for a fixed low doping $\delta$ there is a temperature $T_2(\delta)$, above which $\delta<\delta_-$ and the phase that is rich in holes is absent. For $J=0$ it is to leading order
+\begin{equation}\label{ab:eq:T2}
+ T_2(\delta)=(\log2)^{2/d}\Big(\frac{D_d}{\log(1/\delta)}\Big)^{(d+2)/d} .
+\end{equation}
+Two questions were left open. \emph{How do the holes move above $T_2$, alone or in groups?} And what is the number $D_d$? In \cite{W} it is only known as the minimum of a variational problem.
+
+\subsection{Results}
+\emph{A group of holes.} Let $n\ge1$ holes move in a region $\Omega\subset\R^d$, at whose boundary their wave functions vanish. If the spins in $\Omega$ are parallel, the lowest kinetic energy of the holes is the sum of the first $n$ Dirichlet eigenvalues of $-\Delta$ in $\Omega$. The direction of the spins may also depend on the place, and then the kinetic energy is another one, see the exact definition in Section~\ref{ab:sec:kinetic}. The region costs its volume $\abs\Omega$ as the free energy of the spins, if the unit of length is chosen suitably. Let $\widehat e_n$ be the smallest value of the sum of these two energies, for all regions and all directions of the spins. For $n\to\infty$ $\widehat e_n/n$ goes to a number $\widehat\kappa$, which is the energy of a hole in the phase that is rich in holes, and
+\begin{equation}\label{v:eq:Dd}
+ D_d=\min_{n\ge1}\,(\widehat e_n-\widehat\kappa\,n)>0
+\end{equation}
+is the price of the cheapest group of holes in the phase with few holes. For $n=1$ the best region is a ball with parallel spins.
+
+\begin{enumerate}[label=(\Alph*),leftmargin=2.2em]
+\item \emph{A single hole is the cheapest group} (Theorem~\ref{ab:thm:single}). For $d=2$ and $3$ and all $n\ge2$ we have $\widehat e_n-\widehat\kappa\,n>\widehat e_1-\widehat\kappa$. So $D_2=3.5116\dots$ and $D_3=6.3492\dots$.
+\item \emph{The phase with few holes is a gas of single holes} (Theorem~\ref{ab:thm:gas}). Let $J$ and $T$ be small. If the density $\delta$ of the holes is at most $\delta_-^{1+\nu}$ and not smaller than $\exp(-Ma^{2/(d+2)}/T)$, with fixed numbers $\nu>0$ and $M$, then nearly all holes are alone: there is no other hole within a distance that is itself much larger than the radius of the balls. Nearly each hole has a ball of the radius $\widehat r_d\,a(J,T)^{-1/(d+2)}$ in the lattice, $\widehat r_2=1.164\dots$ and $\widehat r_3=1.094\dots$, in which the spins are nearly parallel, and there is no magnetization outside of the ball, as far as any fixed multiple of its radius, in windows of a small fixed size, measured by the radius. For $J=0$ this holds for $(1+\nu)\,T_2(\delta)\le T\le M\,T_2(\delta)$ and small $\delta$ (Corollary~\ref{ab:cor:diagram}). \emph{So slightly above $T_2$ the phase that is rich in holes is absent, and the holes that have evaporated from it are single.}
+\item \emph{At infinite repulsion the gas is ideal} (Theorem~\ref{ag:thm:ideal}). For $J=0$, small $T$ and every $0<\delta\le\delta_-^{1+\nu}$ the density and the pressure are the ones of an ideal gas, with the partition function of one hole in random spins, up to a factor $1\pm\zeta$. The numbers of the holes in disjoint cubes, on the scale of the distance of the holes, are nearly independent and have nearly the law of Poisson.
+\item \emph{Finite repulsion} (Theorem~\ref{au:thm:gas}). (B) holds for the Hubbard model with a large finite $U$ too, for small temperatures above a number of the order $U^{-1-2/(d+2)}(\log U)^3$, which for very large $U$ is far below the exchange energy $J=4/U$. There a hole is a missing electron together with the change of the virtual pairs of empty and doubly occupied sites in its neighborhood.
+\end{enumerate}
+In physics these objects are called temperature ferrons \cite{Krivoglaz,Kagan}, and for one hole in the Hubbard model at large $U$ one speaks of a Nagaoka polaron. In a ferromagnetic region the hole moves freely. The size of the region is found from the balance of the kinetic energy of the hole and the free energy that the spins lose. \emph{The new statement is that at positive temperature such objects are the equilibrium state of a lightly doped system, and that they do not form groups, although below $T_2$ they gather in one phase.}
+
+\subsection{What the results do not say}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item We do not compute the thresholds. So we do not know if temperatures and densities that can be reached in experiments are small enough.
+\item The theorems are for $T\ge(1+\nu)\,T_2$ with a fixed $\nu>0$. They do not describe how the last large regions of the other phase disappear at $T_2$. For temperatures that are larger than every fixed multiple of $T_2$ only (C) says something, and nothing on the balls.
+\item For $J>0$ we do not show that the places of the holes have the law of Poisson. We do not know the factor in front of the exponential in the density for $J>0$, and for $J=0$ only in terms of the partition function of one hole.
+\item ``No magnetization outside of the ball'' is a statement on the total spin of windows whose size is a small fixed part of the radius. The correlations of the spins at short distances are the ones of the spins without holes.
+\item We say nothing about superconductivity, or about a Coulomb repulsion between different sites.
+\end{enumerate}
+
+\subsection{Idea of the proof}
+\emph{Single holes.} The inequality of Li and Yau for sums of eigenvalues, and its version for turning spins in \cite{II,III}, say that the price $\widehat e_n-\widehat\kappa\,n$ is not negative. We need that it is larger than the price of a single hole, for each $n\ge2$. For large $n$ this follows from a term in the pair inequality of \cite{III} that was left out there. It is a surface energy, and among all regions with the same volume, and among all directions of the spins, it is smallest for the ball with parallel spins. For smaller $n$ we use Riesz means of the eigenvalues and lines (Section~\ref{ab:sec:single}).
+
+\emph{The gas.} Below the chemical potential of the transition every group of holes has a positive price that grows with the number of the holes, because otherwise the pressure at the transition would not be exponentially small. So no contours are needed. We cut out a neighborhood of a point in the equilibrium state, with functions whose price is a small part of their own weight, and compare it with the state in which this neighborhood is empty. The difference of the two free energies is at least the price of a single hole, and for two holes it is larger by a fixed amount. This gives the density of the holes and of the pairs. A hole whose spins do not look like the ball has a larger price too, by the stability of the limit problem (Section~\ref{ab:sec:gas}).
+
+\emph{The ideal gas.} For $J=0$ a region without holes has exactly the free energy of its spins, for every shape. So we can use cubes that are much larger than the balls, whose labels cost less than the temperature for each hole. Then the law of the occupied cubes is nearly the one of independent events, in the sense of the relative entropy (Section~\ref{ag:sec:ideal}).
+
+\subsection{Related work}
+The size and the free energy of the ferromagnetic region around a single carrier at positive temperature are known in the theory of magnetic semiconductors \cite{Krivoglaz}, see \cite[Section~2.1]{Kagan}. For one hole in the $t$--$J$ model on the square lattice at $T=0$ White and Affleck \cite{WA} found the energy and the radius $1.1\,J^{-1/4}$ in the same way, and tested them numerically. At $J=0$ the ground state with one hole is a ferromagnet, by Nagaoka \cite{Nagaoka} and Thouless \cite{Thouless}, and Aizenman and Lieb \cite{AizenmanLieb} proved a form of this result at positive temperature. In an experiment with cold atoms ferromagnetic regions around single additional particles were observed on the triangular lattice \cite{Lebrat}. For this lattice Morera and Demler \cite{MoreraDemler} found numerically a separation of the phases in the ground state of the $t$--$J$ model, and they expect that thermal fluctuations can overcome the attraction between the polarons and lead to a uniform phase of polarons. Theorem~\ref{ab:thm:gas} proves a statement of this kind on the square and on the cubic lattice. That a carrier can leave the hole-rich phase only with its own region of parallel spins, and the phase diagram with the temperatures at which the separation begins and ends, are in \cite{W,Y}, where one finds the history of the separation on heating. Emery, Kivelson and Lin \cite{EKL} proposed the separation for the ground states because of the exchange energy. We know of no earlier formula for the temperature $T_2$, and of no earlier comparison of single holes with groups of $n$ holes for all $n$. The literature on improved inequalities of Li and Yau is discussed in Section~\ref{ab:sec:single}.
+
+\section{Setting, and what is used from the companion papers}\label{w:sec:setting}
+The notation is the one of \cite{W}. $C,c>0$ are constants that depend only on $d$, unless other parameters are given. They may change from line to line. \emph{If we refer to the proof of a statement of this section, we mean the proof in \cite{W}.}
+
+\subsection{Units and free energies}
+Let $\sh_x$ be the projection onto the states in which $x$ is empty, $V_{0,xy}$ the hop on a bond, and $\sT_{xy}=V_{0,xy}+\sh_x+\sh_y\ge0$. Let
+\begin{equation}\label{w:eq:t}
+ \mathsf J=J+T,\qquad R=\mathsf J^{-1/(d+2)},\qquad\mathsf t=R^2T\le R^{-d},\qquad\frac1{\mathsf t}=\frac{(J+T)^{2/(d+2)}}T .
+\end{equation}
+Lengths are measured in units of $R$ and energies in units of $R^{-2}$, so $\mathsf t$ is the temperature. For a set $Y$ of sites $\#Y$ is the number of its sites, $\abs Y=R^{-d}\#Y$ its volume, $V=\abs\Lambda$, $\#\partial Y$ the number of the bonds between $Y$ and its complement, and $\mathsf a=a(J,T)/\mathsf J\in[\frac12,d]$. A state is a density matrix that commutes with the number of the holes, $S(f)$ is its entropy, $f_Y$ its restriction to $Y$, and $h_Y$ the number of the holes in $Y$. For a number $\mu$ let
+\begin{equation}\label{w:eq:F}
+ \cF^\mu_Y(f)=R^2\sum_{\langle x,y\rangle\subset Y}\langle\sT_{xy}-J\,P_{xy}\rangle_f-\mu\,\langle h_Y\rangle_f+\mathsf a\abs Y-\mathsf t\,S(f_Y),\qquad\cF^\mu=\cF^\mu_\Lambda .
+\end{equation}
+\begin{lemma}[{\cite[Lemma~2.1]{W}}]\label{w:lem:void}
+If a state $f$ has no holes in $Y$, then $\cF_Y^\mu(f)\ge-CR^2J\,\#\partial Y-o(1)V$ as $L\to\infty$. For $J=0$ the right side is zero. The equilibrium state $f_0$ of the spins without holes on $\Lambda$ satisfies $\cF^\mu(f_0)=o(1)V$.
+\end{lemma}
+Let $-\mathsf P_L(\mu)=V^{-1}\min_f\cF^\mu(f)$, and let $\mathsf P\ge0$ be the limit for $L\to\infty$, a convex function that increases with $\mu$.
+\begin{lemma}[{\cite[Lemma~2.2]{W}}]\label{w:lem:far}
+For $m\ge0$ we have $\mathsf P(-m)\le e^{-m/\mathsf t}$, and $\mathsf P_L(-m)\le e^{-m/\mathsf t}+o(1)$.
+\end{lemma}
+The numbers $\kappa$ and $\rho_*$ are defined by $L_d\,\kappa^{1+d/2}=\mathsf a$ and $\rho_*=(1+\frac d2)L_d\,\kappa^{d/2}$, where $L_d\,\mu^{1+d/2}=\int(p^2-\mu)_-\dd p/(2\pi)^d$. They lie in a compact interval in $(0,\infty)$ that depends on $d$ only, and $\delta_*=\rho_*R^{-d}$. Let $\mu_{\rm c}$ be the slope of the affine part of the free energy, that is, the point at which the slope of $\mathsf P$ jumps from its left derivative $\rho_-$ to a number close to $\rho_*$. So $\delta_-=\rho_-R^{-d}$.
+
+\subsection{The energy of a few holes}\label{v:sec:islands}
+Let $e_n$ be the number $\widehat e_n$ with the energy $\mathsf a\abs\Omega$ in place of $\abs\Omega$ for the region. By scaling $e_n=\mathsf a^{2/(d+2)}\,\widehat e_n$, $\kappa=\mathsf a^{2/(d+2)}\,\widehat\kappa$, and
+\[
+ D=\min_{n\ge1}(e_n-\kappa\,n)=D_d\,\mathsf a^{2/(d+2)},\qquad\frac D{\mathsf t}=D_d\,\frac{a(J,T)^{2/(d+2)}}T .
+\]
+For $n=1$ the best region is a ball with parallel spins, by the inequality of Faber and Krahn. So $e_1=\min_r(j^2r^{-2}+\mathsf a\,\omega_dr^d)$, where $\omega_d$ is the volume of the unit ball and $j^2$ its first Dirichlet eigenvalue, so $j=2.4048\dots$ for $d=2$ and $j=\pi$ for $d=3$.
+
+For a union $K$ of cubes of a grid with a fixed side let
+\begin{equation}\label{v:eq:FK}
+ \cF'_K(f)=R^2\sum_{\langle x,y\rangle\cap K\ne\emptyset}\langle\sT_{xy}\rangle_f-R^2J\sum_{\langle x,y\rangle\subset K}\langle P_{xy}\rangle_f-\kappa\,\langle h_K\rangle_f+\mathsf a\abs K-\mathsf t\,S(f_K) .
+\end{equation}
+\begin{lemma}[An island, {\cite[Lemma~7.1]{W}}]\label{v:lem:island}
+Let $s_1$, $m_0$, $n_1$ and $0<\zeta\le1$ be given. For $R\ge R_0(s_1,m_0,n_1,\zeta)$ the following holds for all $J\ge0$ and $T>0$ with $J+T=R^{-d-2}$. Let $K$ be a connected union of at most $m_0$ cubes with the side $s_1$, and let $f$ be a state for which there are always at least one and at most $n_1$ holes in $K$, and never a hole at a site outside of $K$ that has a neighbor in $K$. Then $\cF_K'(f)\ge D-\zeta$. The number $R_0$ is bounded for bounded $s_1$. (The torus is so large that $K$ does not wrap around it.)
+\end{lemma}
+\begin{theorem}[{\cite[Theorem~5.1]{W}}]\label{w:thm:pressure}
+There is $c>0$, which depends on $d$ only, such that $\mathsf P(\mu_{\rm c})\le e^{-c/\mathsf t}$ for small $J+T$.
+\end{theorem}
+\begin{theorem}[{\cite[Theorem~7.4]{W}}]\label{v:thm:exact}
+For every $0<\zeta\le1$ and small $J+T$, depending on $d$ and $\zeta$ only,
+\[
+ e^{-(D+\zeta)/\mathsf t}\le\mathsf P(\mu_{\rm c})\le e^{-(D-\zeta)/\mathsf t},\qquad e^{-(D+\zeta)/\mathsf t}\le\rho_-\le e^{-(D-\zeta)/\mathsf t} .
+\]
+\end{theorem}
+\emph{Finite repulsion.} In Section~\ref{au:sec:gas} we use the notation of \cite[Section~2]{Y}, with $J=4/U$. There $T_{\min}(U)$ is a constant times $U^{-1-2/(d+2)}(\log U)^3$. The statements of this section hold for the Hubbard model with a finite large $U$ and for $T\ge T_{\min}(U)$ too, in the form that they have in \cite{Y}. Only Lemma~\ref{w:lem:far} is not stated there. Its form for finite $U$ is shown in Section~\ref{au:sec:gas}.
+
+
+
+\section{A single hole is the cheapest group}\label{ab:sec:single}
+In this section we compute the number $D_d$ in \eqref{v:eq:Dd}. \emph{The minimum belongs to a single hole.} The numbers $\widehat e_n$ and $\widehat\kappa$ are the ones of Section~\ref{v:sec:intro}, and $j=2.4048\dots$ is the first zero of the Bessel function $J_0$.
+\begin{theorem}\label{ab:thm:single}
+Let $d=2$ or $3$. For all $n\ge2$ we have $\widehat e_n-\widehat\kappa\,n>\widehat e_1-\widehat\kappa$. So
+\[
+ D_2=2\sqrt\pi\,j-2\sqrt{2\pi}=3.5116\dots,\qquad D_3=\tfrac53\,\pi^2\Big(\frac2\pi\Big)^{2/5}-\big(15\pi^2\big)^{2/5}=6.3492\dots,
+\]
+and the minimum in \eqref{v:eq:Dd} is attained only for $n=1$, by a ball with parallel spins.
+\end{theorem}
+For $n\to\infty$ this is a statement on the surface of the region: the inequality of Li and Yau \cite{LY} and its version for turning spins \cite{II,III} give $\widehat e_n\ge\widehat\kappa\,n$, and the theorem asks for a fixed amount more. If all spins are parallel, it is a statement on the eigenvalues $\lambda_k$ of the Dirichlet Laplacian in an open set $O$. For $d=2$ it says
+\begin{equation}\label{ab:eq:LYplus}
+ \sum_{k=1}^n\lambda_k\ >\ \frac\pi{\abs O}\,\big(\sqrt2\,(n-1)+j\big)^2=\frac{2\pi n^2}{\abs O}\Big(1+\frac{\sqrt2\,j-2}n+\dots\Big)\qquad(n\ge2),
+\end{equation}
+where $2\pi n^2/\abs O$ is the bound of Li and Yau, and for $n=1$ there is equality for a disc, by the inequality of Faber and Krahn. So the bound of Li and Yau is improved by $8.80\,n/\abs O$ to leading order. Melas \cite{Melas} found such a term with the moment of inertia of $O$. Wang and Xie \cite{WangXie} proved recently that one may add $\frac4{3\pi}n/\abs O$, that is, $0.42\,n/\abs O$, for every $n$ and every bounded open set in the plane. The bound \eqref{ab:eq:LYplus} is made for the comparison with one fermion. For $n\ge22$ the lemmas below give more: by Lemma~\ref{ab:lem:pairs} and Proposition~\ref{ab:prop:pairs}(b) with $\theta=0$ and $\mu=4\pi n/\abs O$
+\begin{equation}\label{ab:eq:LYweyl}
+ \sum_{k=1}^n\lambda_k\ \ge\ \frac1{\abs O}\Big(2\pi n^2+1.93\,n^{3/2}\Big(1-\frac1{20\,n}\Big)\Big)
+\end{equation}
+for every bounded open set $O\subset\R^2$ and every $n\ge1$. The second term has the order of the second term in the law of Weyl. For sets with a smooth boundary, corrections of this kind, or nearly of this order, which contain the boundary, are in \cite{KVW,Weidl}. For all bounded open sets, or all open sets of finite volume, the corrections that we found in the literature are of the order $n$ or smaller \cite{Melas,GJL,FLP,WangXie}.
+
+\emph{The plan.} No single inequality is good for all $n$. For $n=2,3$ we use the heat trace, for moderate $n$ the Riesz means of the power $\frac32$, which can be bounded by lines, and for large $n$ the pair inequality of \cite{III}. In \cite{III} a term was left out there, and this term is a surface energy, for any directions of the spins. For $d=3$ no new computation of a pair function is needed: we use the inequality of \cite{II}, and for $\theta=0$ the pair theorem of \cite{III} with a bound that we prove by hand. For $d=2$ we need lower bounds for the pair function that are better than the one in \cite{III}, and we prove them by interval arithmetic.
+
+\subsection{The kinetic energy}\label{ab:sec:kinetic}
+Let $O\subset\R^d$ be a bounded open set, let $\nn:O\to\R^3$ be smooth with $\abs\nn=1$ and $P=\frac12(1+\nn\cdot\boldsymbol\sigma)$, and let $G_1,\dots,G_n\in C_c^\infty(O;\C^2)$ be orthonormal in $L^2$ with $PG_i=G_i$. For $0\le\alpha\le1$ let
+\[
+ T_\alpha=\sum_{i=1}^n\int\big(\abs{P\nabla G_i}^2+\alpha\,\abs{(1-P)\nabla G_i}^2\big)\dd x .
+\]
+Let $\alpha_2=\frac1{\pi-1}=0.4669\dots$ and $\alpha_3=0.6531\dots$ be the numbers in \cite[Section~1.2]{VI}. By \cite[Proposition~2.8]{VI} $\widehat e_n$ is the infimum of $T_{\alpha_d}+\abs O$ over all such $O$, $\nn$ and $G_i$. (It is defined in \cite[Section~1.2]{VI} with orthonormal functions in $H^1(\R^d;\C^2)$ that are at almost every point multiples of one vector, and $O$ is the set where they are not zero. For these functions the infimum is attained. For $n=1$ this happens only for a ball with a constant direction of the spins, up to null sets, see the proof of Lemma~\ref{ab:lem:stable}.) Dilations change $T_\alpha$ by the factor $\abs O^{-2/d}$. So with
+\[
+ S_n=\inf\,\{T_{\alpha_d}:\abs O=1\}\qquad\text{we have}\qquad\widehat e_n=2\,S_n^{1/2}\ (d=2),\qquad\widehat e_n=\tfrac53\big(\tfrac32\big)^{2/5}S_n^{3/5}\ (d=3),
+\]
+and $\widehat\kappa=2\sqrt{2\pi}$ for $d=2$, $\widehat\kappa=(15\pi^2)^{2/5}$ for $d=3$. \emph{The theorem says that $S_n>s_n$ for all $n\ge2$,} where
+\begin{equation}\label{ab:eq:sn}
+ s_n=\pi\big(\sqrt2\,(n-1)+j\big)^2\ (d=2),\qquad \tfrac53\big(\tfrac32\big)^{2/5}s_n^{3/5}=\widehat\kappa\,n+D_3\ (d=3),
+\end{equation}
+and $D_3$ is the number in the theorem. From now on $\abs O=1$. Let $\rho_d$ be the radius of the ball $O^*$ of volume $1$, $\rho_2=\pi^{-1/2}$ and $\rho_3=(\frac3{4\pi})^{1/3}$, and let $p_d$ be its surface, $p_2=2\sqrt\pi$ and $p_3=(36\pi)^{1/3}$.
+
+$T_\alpha$ is an affine and nondecreasing function of $\alpha$. So for $0<\alpha\le\alpha'\le1$
+\begin{equation}\label{ab:eq:mix}
+ T_\alpha=\frac\alpha{\alpha'}\,T_{\alpha'}+\Big(1-\frac\alpha{\alpha'}\Big)T_0 .
+\end{equation}
+\emph{This is useful, because the pair inequality has a larger surface term for larger $\alpha'$, and $T_0$ has a bound that is not much weaker.}
+
+\subsection{Two bounds for \texorpdfstring{$T_0$}{T0}}
+Let $m_1\le\dots\le m_n$ be the eigenvalues of the matrix $(\int\ip{P\nabla G_i}{P\nabla G_k})_{ik}$. So $T_0=\sum m_i$. The operator $P\nabla$ is a connection in the bundle of the complex lines $P(x)\C^2$, $x\in O$, and it respects their metric.
+\begin{lemma}[Heat]\label{ab:lem:heat}
+Let $Z(t)=\sum_ke^{-t\lambda_k(O^*)}$ with the Dirichlet eigenvalues of the ball $O^*$. For every $t>0$ we have $T_0\ge-\frac nt\log\frac{Z(t)}n$.
+\end{lemma}
+\begin{proof}
+Let $h$ be the operator of the closure of the form $\int\abs{P\nabla g}^2$ for the $g\in C_c^\infty(O;\C^2)$ with $Pg=g$, in the space of all $g\in L^2(O;\C^2)$ with $Pg=g$. By the variational principle $T_0\ge\sum_{k\le n}\lambda_k(h)$, and since the exponential function is convex, $\Tr e^{-th}\ge n\,e^{-tT_0/n}$. By Kato's inequality for connections the semigroup of $h$ is dominated by the one of the Dirichlet Laplacian $\Delta_O$, that is, $\abs{e^{-th}g}\le e^{t\Delta_O}\abs g$, see \cite{HSU}. (This is a local argument, and it needs no unit vector in $P(x)\C^2$ that is defined on all of $O$. One may take it first for open sets with a smooth boundary and with a compact closure in $O$. If they exhaust $O$, the semigroups converge strongly.) So the same holds for the kernels, and $\Tr e^{-th}$, the integral of the square of the kernel of $e^{-th/2}$, is at most $\Tr e^{t\Delta_O}$. By Luttinger's inequality \cite{Luttinger} this is at most $Z(t)$.
+\end{proof}
+
+The second bound uses the lines parallel to a direction. For $l>0$ let
+\begin{equation}\label{ab:eq:deficit}
+ q_2(l)=\frac{8\,l}{15\pi}-\sum_{k\ge1}\Big(1-\frac{\pi^2k^2}{l^2}\Big)_+^2,\qquad q_3(l)=\frac{5\,l}{32}-\sum_{k\ge1}\Big(1-\frac{\pi^2k^2}{l^2}\Big)_+^{5/2} .
+\end{equation}
+The first terms are the integrals over $k$ from $0$ to $\infty$ of the terms of the sums. So $q_d$ measures the influence of the ends of an interval. Let $b_2=4.153$, $b_3=4.513$, and
+\[
+ \omega(s)=0.47\,\Big(\frac{3s}2-\frac{s^3}2\Big)\ \text{ for }0\le s\le1,\qquad\omega(s)=0.47\ \text{ for }s\ge1 .
+\]
+\begin{lemma}\label{ab:lem:deficit}
+$q_d(l)\ge\omega(l/b_d)$ for all $l>0$ and $d=2,3$.
+\end{lemma}
+\begin{proof}
+Let $l=\pi m$. For $m\le1$ the sums are zero, and $\omega(s)\le0.705\,s$, while $0.705/b_2\le\frac8{15\pi}$ and $0.705/b_3\le\frac5{32}$. For $m\ge1$ we show that $q_d\ge0.47$. Let $f(x)=(1-x^2/m^2)_+^\sigma$ with $\sigma=2$ or $\frac52$. By the formula of Euler and Maclaurin, with $B_2(x)=x^2-x+\frac16$ and $B_3(x)=x^3-\frac32x^2+\frac12x$, continued with the period $1$,
+\[
+ \sum_{k\ge1}f(k)=\int_0^\infty f\dd x-\tfrac12-\tfrac12\int_0^\infty B_2\,f''\dd x ,
+\]
+because $f'(0)=0$. Since $B_2=\frac13B_3'$, $B_3(0)=0$ and $\abs{B_3}\le\frac{\sqrt3}{36}$, the last term is at most $\frac{\sqrt3}{216}$ times the total variation of $f''$ on $(0,\infty)$. For $\sigma=2$ we have $f''=-\frac4{m^2}(1-3x^2/m^2)$ for $x<m$, which increases from $-4/m^2$ to $8/m^2$ and jumps to $0$. So the variation is $20/m^2$. For $\sigma=\frac52$ $f''=-\frac5{m^2}(1-x^2/m^2)^{1/2}(1-4x^2/m^2)$ increases from $-5/m^2$ to $5/m^2$, at $x^2=\frac34m^2$, and then decreases to $0$, and the variation is $15/m^2$. So $q_d\ge\frac12-\frac{0.161}{m^2}$, and this is larger than $0.47$ for $m\ge2.4$. For $1\le m\le2.4$ the sums have at most two terms, and with interval arithmetic one finds $q_2\ge0.478$ and $q_3\ge0.485$.
+\end{proof}
+
+\begin{lemma}[Lines]\label{ab:lem:lines}
+Let $\mu>0$ and $v=\frac{b_d}{2\sqrt\mu}<\rho_d$. Then $T_0\ge n\mu-n^{1/3}\,B_d(\mu)^{2/3}$ with
+\begin{align*}
+ B_2(\mu)&=\frac{\mu^{5/2}}{10\pi}-\frac3{16}\,\mu^2\cdot0.94\,\Big(\rho_2-\frac{v^2}{10\,(\rho_2^2-v^2)^{1/2}}\Big),\\
+ B_3(\mu)&=\frac{\mu^3}{64\pi}-\frac{\mu^{5/2}}{10\pi}\cdot0.47\,\pi\,\Big(\rho_3^2-\frac{v^2}5\Big).
+\end{align*}
+\end{lemma}
+\begin{proof}
+\emph{Step 1, a connection on the whole space.} Let $\cK\subset O$ be a compact set that contains the supports of the $G_i$ in its interior, and let $\eta\in C_c^\infty(O)$ be real with $\eta=1$ on $\cK$. The matrices $A_a=\eta\,[P,\partial_aP]$ are smooth on $\R^d$, bounded and antihermitian. Since $P(\partial_aP)P=0$, we have $(\partial_a+A_a)g=\partial_ag-(\partial_aP)g=P\partial_ag$ for every smooth $g$ with $Pg=g$ and support in $\cK$. So $\nabla^A=\nabla+A$ is a connection for functions on $\R^d$ with values in $\C^2$, and $\nabla^AG_i=P\nabla G_i$.
+
+\emph{Step 2, lines.} We fix orthogonal axes and write $x=(x',s)$ with $x'\in\R^{d-1}$. For given $x'$ the set $O_{x'}=\{s:(x',s)\in O\}$ is a union of disjoint open intervals, with the lengths $l_i=l_i(x')$. Let $h_{x'}$ be the operator $-(P\partial_s)^2$ with Dirichlet conditions in the space of the $g\in L^2(O_{x'};\C^2)$ with $Pg=g$. On each interval the parallel transport for $P\partial_s$ gives a unit vector $\chi(s)\in P\C^2$ with $P\partial_s\chi=0$, and with $g=\chi f$ the operator becomes $-\frac{d^2}{ds^2}$. So its eigenvalues are the numbers $\pi^2k^2/l_i^2$, $k\ge1$. Let $V(x')=(\mu-h_{x'})_+$, continued by zero to an operator in $L^2(\R;\C^2)$. Only the finitely many intervals with $l_i>\pi\mu^{-1/2}$ contribute, so $V(x')$ has a finite rank. It is measurable in $x'$: we count each interval at the first rational number $r$ in it, for a fixed order of these numbers. For given $r$ the ends of the interval are semicontinuous functions of $x'$, and the parallel transport from $r$ is smooth. For $u$ in the span of the $G_i$ we have
+\[
+ \int\abs{\nabla^Au}^2\dd x-\mu\norm u^2\ \ge\ \sum_{a<d}\int\abs{\nabla^A_au}^2\dd x-\int\ip{u(x',\cdot)}{V(x')\,u(x',\cdot)}\dd x' .
+\]
+The right side is the form of the Schr\"odinger operator $-\sum_{a<d}(\nabla_a^A)^2-V$ on $\R^{d-1}$, for functions with values in $L^2(\R;\C^2)$. By the inequality of Laptev and Weidl \cite{LW} the sum of the powers $\frac32$ of its negative eigenvalues is at most $\frac3{16}\int\Tr V(x')^2\dd x'$ for $d=2$ and $\frac1{10\pi}\int\Tr V(x')^{5/2}\dd x'$ for $d=3$. The connection plays no role in this. For one variable $x_1$ it is removed by the parallel transport in the direction $x_1$, which is a family of unitary operators in the space of the values, and this changes neither the trace of $V(x')$ nor of its powers. For $d=3$ one uses the inequality for one variable twice, first with the powers $\frac32$ and $2$, then with $2$ and $\frac52$, as in \cite{LW}. So by the variational principle
+\[
+ \sum_{i\le n}(\mu-m_i)_+^{3/2}\le\frac3{16}\int\sum_{i,k}\Big(\mu-\frac{\pi^2k^2}{l_i^2}\Big)_+^2\dd x'\ (d=2),\qquad\le\frac1{10\pi}\int\sum_{i,k}\Big(\mu-\frac{\pi^2k^2}{l_i^2}\Big)_+^{5/2}\dd x'\ (d=3).
+\]
+We insert \eqref{ab:eq:deficit} with $l=l_i\sqrt\mu$ and use $\int\sum_il_i\dd x'=\abs O=1$. The first terms of $q_d$ give the first terms of $B_d$, and the rest is $-\frac3{16}\mu^2$ or $-\frac1{10\pi}\mu^{5/2}$ times $\int\sum_iq_d(l_i\sqrt\mu)\dd x'$, which is at least $\int\sum_i\omega(l_i/\lambda)\dd x'$ with $\lambda=b_d\mu^{-1/2}$, by Lemma~\ref{ab:lem:deficit}.
+
+\emph{Step 3, the ball is the worst case.} The left side does not depend on the axes, so we may take the mean over all rotations of them. We have $\omega(s)=0.705\,s-\psi(s)$ with $\psi(0)=\psi'(0)=0$ and $\psi''(s)=1.41\,s$ for $s<1$, $\psi''(s)=0$ for $s>1$. So
+\[
+ \psi(s)=\int_0^s\!\!\int_0^s\varphi(\abs{y-z})\dd y\dd z,\qquad\varphi(r)=0.705\,r\ (r<1),\qquad\varphi(r)=0\ (r\ge1).
+\]
+Therefore $\sum_i\psi(l_i/\lambda)\le\lambda^{-2}\iint\one_O(x',y)\one_O(x',z)\,\varphi(\abs{y-z}/\lambda)\dd y\dd z$. The mean over the rotations of the integral over $x'$ is, up to a constant factor, the integral of $\one_O(x)\one_O(y)\abs{x-y}^{1-d}\varphi(\abs{x-y}/\lambda)$ over $x$ and $y$. The function $r^{1-d}\varphi(r/\lambda)$ is a constant times $r^{2-d}$ for $r<\lambda$, and zero for larger $r$, so it does not increase. By the rearrangement inequality of Riesz the integral is at most the one for $O^*$. All lines meet the ball in a single interval, so there the estimate for $\psi$ was an equality. The mean of $0.705\int\sum_il_i\lambda^{-1}\dd x'$ is the same for $O$ and for $O^*$. So the mean of $\int\sum_i\omega(l_i/\lambda)\dd x'$ is at least its value for the ball.
+
+\emph{Step 4, the ball.} A chord of $O^*$ at the distance $y$ from the center has the length $2r$ with $r^2=\rho_d^2-y^2$, and it is shorter than $\lambda$ if $r<v=\frac\lambda2$. With $\int_0^v\big(1-\frac{3r}{2v}+\frac{r^3}{2v^3}\big)r\dd r=\frac{v^2}{10}$ the value for $d=3$ is $0.47\cdot2\pi\,(\frac12\rho_3^2-\frac1{10}v^2)$. For $d=2$ we have $\dd y=r\dd r/\sqrt{\rho_2^2-r^2}$ up to the sign, and the value is at least $0.47\cdot2\,\big(\rho_2-\frac1{10}v^2(\rho_2^2-v^2)^{-1/2}\big)$. So $\sum_{i\le n}(\mu-m_i)_+^{3/2}\le B_d(\mu)$, and by H\"older's inequality
+\[
+ n\mu-T_0=\sum_{i\le n}(\mu-m_i)\le n^{1/3}\Big(\sum_{i\le n}(\mu-m_i)_+^{3/2}\Big)^{2/3}\le n^{1/3}B_d(\mu)^{2/3}.\qedhere
+\]
+\end{proof}
+That such sums over lines give a surface term was found by Weidl \cite{Weidl}, see also \cite{KVW}. New is here only the comparison with the ball.
+
+\subsection{The surface term of the pair inequality}
+Let $0\le\theta<\frac9{16}$. We use the function $J_\theta(K)$ of \cite[(2.5)]{III} for $q(p)=p$, $\mu=1$, and for the map $\Phi_0$ of \cite[(3.1)]{III} with this $\theta$. We recall it. The points $p$ and $p'=p+K$ have the energies $e=\abs p^2-1$ and $e'=\abs{p'}^2-1$, $\Phi_0(p)=0$ for $\abs p\le1$ and $\Phi_0(p)=(\frac\theta2)^{1/2}p\,(1-\abs p^{-4})$ for $\abs p\ge1$, and $J_\theta(K)=\int\beta\,\frac{\dd p}{(2\pi)^d}$ with
+\begin{gather*}
+ \beta=\frac F2-\frac{(2F+\frac\theta4\abs K^2-\frac12\abs{\Phi_0(p)-\Phi_0(p')}^2)^2}{8\,\cD},\qquad F=\tfrac12(e_-+e'_-),\\
+ \cD=\tfrac12\big(\abs e+\abs{e'}\big)-\abs{\Phi_0(p)}^2-\abs{\Phi_0(p')}^2+\Phi_0(p)\cdot\Phi_0(p') .
+\end{gather*}
+By the proof of \cite[Lemma~3.1]{III} $\cD\ge(\frac12-\frac89\theta)(\abs e+\abs{e'})$ for every $d$. Let $\ell_2=\frac1{8\pi}$ and $\ell_3=\frac1{15\pi^2}$.
+\begin{lemma}[Pairs]\label{ab:lem:pairs}
+Let $J_\theta(K)\ge\sum_ic_i\,\big(1-e^{-t_i\abs K^2}\big)$ for all $K\ne0$ with finitely many numbers $c_i,t_i>0$. Then for every $\mu>0$
+\begin{equation}\label{ab:eq:pairs}
+ T_{1-\theta}\ \ge\ n\mu-\ell_d\,\mu^{1+d/2}+p_d\,\mu^{(d+1)/2}\sum_i2c_i\Big(\frac{t_i}\pi\Big)^{1/2}\Big(1-\frac{d+1}6\cdot\frac{t_i}{\mu\,\rho_d^2}\Big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We dilate $O$ by the factor $\sqrt\mu$, so that $\mu$ becomes $1$ and the volume becomes $\mu^{d/2}$. Let $\Gamma$ be the projection onto the span of the $G_i$ and $N=\one_O\,\nn\cdot\boldsymbol\sigma$. The number $\cQ_\theta(\Gamma)$ in \cite[Section~2]{III} is our $T_\alpha$ with $\alpha=1-\theta$, by Lemma~2.2 there. So by \cite[Theorem~2.3]{III}
+\[
+ T_{1-\theta}-n+\ell_d\abs O\ \ge\ \int\Tr\abs{\hat N(K)}^2J_\theta(K)\frac{\dd K}{(2\pi)^d} .
+\]
+(The proof of Lemma~2.2 there uses only that $P$ is smooth. A smooth unit vector $\chi$ with $P=\ket\chi\langle\chi\rvert$ on all of $O$ is not needed.) Let $k_t(y)=(4\pi t)^{-d/2}e^{-\abs y^2/4t}$. By Plancherel's formula
+\[
+ \int\Tr\abs{\hat N(K)}^2\big(1-e^{-t\abs K^2}\big)\frac{\dd K}{(2\pi)^d}=2\abs O-2\iint k_t(x-y)\,\one_O(x)\one_O(y)\,\nn(x)\cdot\nn(y)\dd x\dd y .
+\]
+\emph{Here the directions of the spins disappear:} $\nn(x)\cdot\nn(y)\le1$. Then we use the inequality of Riesz again. So the left side is at least $2\int k_t(y)\,\abs{O^*\setminus(O^*+y)}\dd y$, where now $O^*$ is the ball of the radius $\rho=\rho_d\sqrt\mu$. For $\abs y\le2\rho$ the derivative of $\abs{O^*\setminus(O^*+y)}$ with respect to $\abs y$ is $2(\rho^2-\frac14\abs y^2)^{1/2}\ge2\rho\,(1-\frac{\abs y^2}{4\rho^2})$ for $d=2$ and $\pi(\rho^2-\frac14\abs y^2)$ for $d=3$. So
+\[
+ \abs{O^*\setminus(O^*+y)}\ge2\rho\,\Big(\abs y-\frac{\abs y^3}{12\rho^2}\Big)\ (d=2),\qquad\ge\pi\rho^2\Big(\abs y-\frac{\abs y^3}{12\rho^2}\Big)\ (d=3),
+\]
+and this holds for $\abs y\ge2\rho$, too, because there the right sides decrease. The mean values of $\abs y$ and $\abs y^3$ for the density $k_t$ are $(\pi t)^{1/2}$ and $6t(\pi t)^{1/2}$ for $d=2$, and $4(t/\pi)^{1/2}$ and $32t(t/\pi)^{1/2}$ for $d=3$. This gives $2p\,(t/\pi)^{1/2}\big(1-\frac{(d+1)\,t}{6\rho^2}\big)$, where $p=p_d\,\mu^{(d-1)/2}$ is the surface of the ball. Going back to $\abs O=1$ multiplies the energies by $\mu$.
+\end{proof}
+
+\begin{proposition}\label{ab:prop:pairs}
+For all $K\ne0$ the following holds.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For $d=3$ we have $16\pi^2J_0(K)\ge0.445\,\big(1-e^{-0.36\abs K^2}\big)$.
+\item For $d=2$ we have
+\begin{align*}
+ J_0(K)&\ge0.0188\,\big(1-e^{-0.333\abs K^2}\big),\\
+ J_{0.485}(K)&\ge0.0165\,\big(1-e^{-0.07\abs K^2}\big)+0.0004\,\big(1-e^{-0.9\abs K^2}\big),\\
+ J_{0.534}(K)&\ge0.0161\,\big(1-e^{-0.028\abs K^2}\big)+0.0001\,\big(1-e^{-4\abs K^2}\big).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For $\theta=0$ the function $\beta$ is zero if $p$ and $p'$ are both inside or both outside of the unit ball. If one of them is inside, with $a=1-\abs p^2>0$, and the other one outside, with $b=\abs{p'}^2-1>0$, then $\beta=\frac{ab}{4(a+b)}$. Both orders give the same. Let $k=\abs K$ and $p=(x,y)$ with $x\in\R$ in the direction of $K$. Then $c=a+b=k(k+2x)$ does not depend on $y$, $\frac{ab}{a+b}=a-\frac{a^2}c$, and the condition is $0<a<c$. Since $a=A-\abs y^2$ with $A=1-x^2$, and $\dd y$ is $\pi\dd a$,
+\begin{equation}\label{ab:eq:Jzero}
+ 16\pi^2J_0(K)=\int_{\{\abs x<1,\ c>0\}}\Big(\frac{m^2}2-\frac{m^3}{3c}\Big)\dd x,\qquad m=\min(A,c) .
+\end{equation}
+\emph{Let $k\le2$.} We have $c\le A$ if and only if $x\le1-k$, and $c>0$ for $x>-\frac k2$. The integral over $-\frac k2<x<1-k$ is $\int\frac{c^2}6\dd x=\frac1{36}k^2(2-k)^3$. For $x=1-s$ with $0\le s\le k$ we have $A=s(2-s)$, $c=k(k+2-2s)$, and so $\frac Ac\le\frac sk$. This part is at least $\int_0^ks^2(2-s)^2\big(\frac12-\frac s{3k}\big)\dd s=\frac{k^3}3-\frac{7k^4}{30}+\frac{2k^5}{45}$. In the sum the third power of $k$ drops out, and with $y=k^2$
+\[
+ 16\pi^2J_0(K)\ge Y(y):=\frac{2y}9-\frac{y^2}{15}+\frac{y^{5/2}}{60}\qquad(0<y\le4).
+\]
+Let $g(y)=0.445\,(1-e^{-0.36y})$. For $y\le2$ we use $1-e^{-z}\le z-\frac{z^2}2+\frac{z^3}6$. Then $\frac1y(Y-g)\ge0.0620-0.0379\,y+\frac{y^{3/2}}{60}-0.0035\,y^2$. This function decreases on $[0,2]$, because $\frac{\sqrt y}{40}-0.007\,y\le0.023$, and at $y=2$ it is at least $0.019$. On $[2,4]$ both $Y$ and $g$ increase, and
+\begin{align*}
+ g(2.5)&<0.268<0.272<Y(2),&g(3)&<0.294<0.303<Y(2.5),\\
+ g(3.5)&<0.319<0.326<Y(3),&g(4)&<0.340<0.343<Y(3.5).
+\end{align*}
+\emph{Let $k\ge2$.} Now $m=A$ for all $x$. The mean of $\frac1c$ over $x$ and $-x$ is $\frac1{k^2-4x^2}\le\frac1{k^2A}$. So $16\pi^2J_0\ge(\frac12-\frac1{3k^2})\int_{-1}^1A^2\dd x=\frac8{15}(1-\frac2{3k^2})$. This is at least $0.444$, and at least $0.445$ for $k^2\ge4.2$, while $g(4.2)<0.35$.
+
+(b) This is proved by interval arithmetic, with the second one of the two programs for \cite[Proposition~3.2]{III}. The numbers $\theta$, the comparison with the right sides, and the treatment of small and of large $\abs K$ are new. Let $k=\abs K$, let $G$ be the right side, and $H=32\pi J_\theta/k^2$, so that the claim is $H>32\pi G/k^2$. The coordinates are $\abs{\boldsymbol m}$ and the angle between $\boldsymbol m=\frac12(p+p')$ and $K$. We have $\cD\ge\frac12C_\theta(\abs e+\abs{e'})$ with $C_0=0.99$, $C_{0.485}=0.1377$ and $C_{0.534}=0.0506$.
+
+\emph{For $0.015\le k\le20.1$} this interval is divided into $994$ pieces, which are shorter near $k=2$, where the two discs touch. The integral over $\abs{\boldsymbol m}\le\frac k2+6$ is bounded from below for all $k$ in a piece at once, by an adaptive subdivision, and compared with the largest value of the right side on the piece. If $r=\abs{\boldsymbol m}-\frac k2\ge6$, then both points lie outside of the disc of the radius $r$. Since $p-(\frac2\theta)^{1/2}\Phi_0(p)=p\abs p^{-4}$, we have $\big|\frac\theta4k^2-\frac12\abs{\Phi_0(p)-\Phi_0(p')}^2\big|\le\theta\,(k+r^{-3})\,r^{-3}$ there, and $\cD\ge C_\theta(\abs{\boldsymbol m}^2-1)$. So this part contributes at least $-\theta^2\big(1+\frac1{216k}\big)^2\big/(113400\,C_\theta)$ to $H$. (For $\theta=0$ it is zero.)
+
+\emph{Where $\cD$ vanishes.} This happens only at the points with $e=e'=0$, for $k\le2$. If $M$ is an upper bound on a box for the absolute value of the bracket in the numerator of $\beta$, then $\beta\ge-\frac{M^2}{8\cD}$ there, and
+\[
+ \cD\ge\tfrac12C_\theta\big(\abs e+\abs{e'}\big)\ge C_\theta\max\big(\big|\abs{\boldsymbol m}^2+\tfrac14k^2-1\big|,\,\abs{\boldsymbol m\cdot K}\big) .
+\]
+The integral of the reciprocal of this maximum over a box is estimated by the integral of $\max(\abs x,\abs y)^{-1}$ over a rectangle, which is elementary, finite, and small for a small box.
+
+\emph{For $0<k\le0.015$} the variable $s$ with $\abs{\boldsymbol m}^2+\frac14k^2-1=ks$ is used, and $\beta$ is divided by $k$. Then the formulas extend to $k=0$. The strip $\abs s\le64$ is treated as before, in $30$ pieces. If $s<-64$, then both points lie inside, and this part contributes at least $-\theta(1-64k)-\frac{\theta^2k}{1024}$ to $H$. If $s>64$, then the segment from $p$ to $p'$ lies outside of the disc of radius $(1+\frac12ks)^{1/2}$. The derivative of $x-x\abs x^{-4}$ differs from the identity by at most $3\abs x^{-4}$ in norm. So $\big|\frac\theta4k^2-\frac12\abs{\Phi_0(p)-\Phi_0(p')}^2\big|\le\frac{15\theta}4k^2(1+\frac12ks)^{-2}$, and this part contributes at least $-\frac{225\,\theta^2k^2}{16\,C_\theta}\big(1+\log\frac1{64k}\big)$.
+
+\emph{For $k\ge20$} the variable is $\frac1k$, with polar coordinates around the center of the disc for the point that is closer to it, say $p$. For $\abs p\le5$ the integral is treated as before, with at least $64$ pieces for $\frac1k\in[0,\frac1{20}]$. The terms $\frac\theta4k^2$ in the bracket of $\beta$ cancel, and the numerator and the denominator of the fraction are divided by $k^2$, so that the formulas extend to $\frac1k=0$. The part with $\abs p\ge5$ contributes at least $-\theta^2\big(4+\frac4{125k}\big)^2\big/\big(5000\,C_\theta(\frac12-\frac2{k^2})\big)$ to $k^2H$.
+
+The three runs together used $2.9\cdot10^8$ boxes. All operations are rounded outward. The numbers in Lemma~\ref{ab:lem:deficit} and all rows of the table in Section~\ref{ab:sec:single:end} with finitely many $n$ were checked with a second program, also with interval arithmetic.
+\end{proof}
+For large $\abs K$ the right sides in (b) are $0.95$, $0.96$ and $0.96$ of the values of $J_\theta$, and near $\abs K=2$, where the two unit discs touch, the third one is $0.94$ of the value.
+
+\subsection{Proof of Theorem \ref{ab:thm:single}}\label{ab:sec:single:end}
+\emph{For which $n$ which bound is used.} In the rows with \eqref{ab:eq:mix} we use $\alpha'=1-\theta$, Lemma~\ref{ab:lem:pairs} for $T_{\alpha'}$ and Lemma~\ref{ab:lem:lines} for $T_0$, each with its own $\mu$. Since $T_\alpha$ is monotone in $\alpha$, we may replace $\alpha_3$ by $0.653$ in all rows, and in the last row we also replace $\alpha_2$ by $0.466$.
+\begin{center}
+\begin{tabular}{l|l|l}
+ & $d=2$ & $d=3$\\\hline
+Lemma \ref{ab:lem:heat} & $n=2,3$ & $n=2,3$\\
+Lemma \ref{ab:lem:lines} & $4\le n\le50$ & $4\le n\le50$\\
+\eqref{ab:eq:mix} with $\theta=0$ & $51\le n\le142$ & $51\le n\le4600$\\
+\eqref{ab:eq:mix} with $\theta=0.485$ & $143\le n\le300$ & \\
+pairs alone & $n\ge301$, $\theta=0.534$ & $n\ge4601$, \cite{II}
+\end{tabular}
+\end{center}
+\emph{Finitely many $n$.} In all rows except for the last one the bounds are explicit numbers for each $n$, and we have to compare them with $s_n$. In the first row one can take $t=0.075$ and $t=0.054$ for $d=2$, $t=0.113$ and $t=0.096$ for $d=3$, and the results are
+\begin{align*}
+ T_0&\ge48.5>45.9,& T_0&\ge91.8>86.1&&(d=2),\\
+ T_0&\ge60.5>52.6,& T_0&\ge102.4>86.6&&(d=3).
+\end{align*}
+In the other rows $\mu$ is chosen close to the best value, which lies between $1$ and $1.6$ times $4\pi n$ for $d=2$, and $(6\pi^2n)^{2/3}$ for $d=3$. All these inequalities were checked for each $n$ with interval arithmetic.
+
+\emph{$d=2$, $n\ge301$.} By \eqref{ab:eq:pairs} with $\mu=4\pi n$ and Proposition~\ref{ab:prop:pairs} for $\theta=0.534$, since $1-\theta\le\alpha_2$,
+\[
+ S_n\ge2\pi n^2+16\pi^2\cdot0.003265\,\Big(1-\frac4{8n}\Big)\,n^{3/2}\ge2\pi n^2+0.514\,n^{3/2} ,
+\]
+because $2\,\big(0.0161\,(0.028/\pi)^{1/2}+0.0001\,(4/\pi)^{1/2}\big)>0.003265$,
+and $s_n=2\pi n^2+2\sqrt2\,\pi(j-\sqrt2)\,n+\pi(j-\sqrt2)^2\le2\pi n^2+8.82\,n$ for these $n$. Since $0.514\sqrt{301}>8.9$, we have $S_n>s_n$.
+
+\emph{$d=3$, $n\ge4601$.} Here the inequality of \cite{II} is enough. By \cite[Theorem~2.3]{II} for $\theta=0.347$ and $\mu=1$, and by the bound $H\max(1,\frac14\abs K^2)\ge0.005$ for all $K\ne0$ from the proof of \cite[Proposition~3.2]{II}, we have
+\begin{align*}
+ T_{0.653}-n+\ell_3\abs O&\ge\int\Tr\abs{\hat P(K)}^2J(K)\frac{\dd K}{(2\pi)^3},\\
+ J(K)&\ge\frac{0.005}{12\pi^2}\min(\abs K^2,4)\ge\frac1{600\pi^2}\big(1-e^{-\abs K^2/4}\big),
+\end{align*}
+where now $P$ stands for $\one_OP$. Since $\Tr P(x)P(y)\le1$, the proof of Lemma~\ref{ab:lem:pairs} gives \eqref{ab:eq:pairs} with one term, $2c=\frac1{600\pi^2}$ and $t=\frac14$. With $\mu=(6\pi^2n)^{2/3}$ this is $S_n\ge\frac35(6\pi^2)^{2/3}n^{5/3}(1+x)$ with $0.0058\,n^{-1/3}\le x\le0.0059\,n^{-1/3}$, if we make the right side smaller where necessary. Since $\frac53(\frac32)^{2/5}\big(\frac35(6\pi^2)^{2/3}n^{5/3}\big)^{3/5}=\widehat\kappa\,n$ and $(1+x)^{3/5}\ge1+0.6x-0.12x^2\ge1+0.59x$, we get
+\[
+ \widehat e_n\ge\widehat\kappa\,n+0.59\cdot0.0058\cdot7.38\,n^{2/3}\ge\widehat\kappa\,n+6.9>\widehat\kappa\,n+D_3 .
+\]
+\emph{The number $D_d$.} So the minimum is attained only for $n=1$. The value of $\widehat e_1$ and the minimizer were found in Section~\ref{v:sec:islands}.\qed
+
+
+\section{The phase with few holes is a gas of single holes}\label{ab:sec:gas}
+In this section we describe the equilibrium states with a density below $\delta_-$, that is, the system above the temperature $T_2(\delta)$. \emph{Nearly all holes are alone there, and each of them carries its own ball of nearly parallel spins.} No further contours are needed for this. The main inputs are the bound for the pressure at the transition in Theorem~\ref{w:thm:pressure}, Lemma~\ref{v:lem:island} for islands, and the fact that single holes are the cheapest groups (Theorem~\ref{ab:thm:single}). Theorem~\ref{v:thm:exact} is used only to find the range of the chemical potential.
+
+\subsection{The theorem}
+We use the numbers $\widehat e_n$ and $\widehat\kappa$ of Section~\ref{v:sec:intro} and
+\begin{equation}\label{ab:eq:g}
+ g_d=\min\Big(\min_{n\ge2}\big(\widehat e_n-\widehat\kappa\,n\big)-\big(\widehat e_1-\widehat\kappa\big),\ \widehat e_1-\widehat\kappa\Big)>0 .
+\end{equation}
+This number is positive by Theorem~\ref{ab:thm:single}, and $D_d=\widehat e_1-\widehat\kappa$. Let $\widehat r_d=(2j^2/(d\,\omega_d))^{1/(d+2)}$ be the radius of the best ball for one hole, $1.164\dots$ for $d=2$ and $1.094\dots$ for $d=3$, see Section~\ref{v:sec:islands}.
+
+\emph{The state.} For a number $m$ let $f$ be the equilibrium state on the torus with the chemical potential $m$ of the holes, that is, the state proportional to $e^{-(H-mh_\Lambda)/T}$, where $h_\Lambda$ is the number of the holes. Its density of holes is a continuous and strictly increasing function of $m$, which takes every value in $(0,1)$. So for every $\delta\in(0,1)$ there is exactly one $m$ for which it is $\delta$, and we call $f$ \emph{the equilibrium state with the mean density $\delta$}. Lengths are measured in units of
+\begin{equation}\label{ab:eq:length}
+ R=(J+T)^{-1/(d+2)},\qquad\text{and}\quad r_1=\widehat r_d\,\Big(\frac{J+T}{a(J,T)}\Big)^{1/(d+2)} .
+\end{equation}
+So in the lattice the radius $r_1$ is $\widehat r_d\,a(J,T)^{-1/(d+2)}$. Let $0<w_1\le1$. For the statements on spins we assume that $L$ has a divisor between $w_1R$ and $2w_1R$, and we divide the torus into cubes $W$ of such a side, the \emph{windows}. The number of the sites of $W$ is $\#W$, and $s_W$ is its total spin, as in \cite[Theorem~1.2]{W}. \emph{The places of all holes and the total spins of all windows commute with each other. So they have a joint law in the state $f$.} For $0<\zeta<\frac12$ and $w_2\ge4$ we call a hole at $y$ \emph{dressed}, if there is a ball $B$ of the radius $r_1$, whose center has a distance of at most $(1+\zeta)r_1$ from $y$, such that every window $W$ with a distance of at most $w_2$ from $y$ satisfies
+\begin{equation}\label{ab:eq:dressed}
+ s_W\ge(1-\zeta)\,\tfrac12\#W\ \text{ if }W\subset B,\qquad s_W\le\zeta\,\#W\ \text{ if }W\cap B=\emptyset .
+\end{equation}
+\emph{So the spins are nearly parallel in $B$, and outside of $B$, as far as the distance $w_2$, there is no magnetization in windows of the size $w_1$.}
+\begin{theorem}[A gas of single holes]\label{ab:thm:gas}
+Let $d=2$ or $3$, $M\ge1$, $0<\nu\le1$, $0<\zeta<\frac12$, $0<w_1\le1$ and $w_2\ge4$. There are $J_1,T_1>0$, which depend only on these numbers, such that for $0\le J\le J_1$, $0<T\le T_1$ and
+\begin{equation}\label{ab:eq:range}
+ \exp\Big(-M\,\frac{a(J,T)^{2/(d+2)}}T\Big)\le\delta\le\delta_-^{\,1+\nu}
+\end{equation}
+the following holds in the equilibrium state with the mean density $\delta$ on the torus of the side $L\ge L_0(J,T)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item The density of the holes that have another hole at a distance of at most $M\,(J+T)^{1/(d+2)}/T$ in the lattice is at most
+\[
+ \delta\,\exp\Big(-(g_d-\zeta)\,\frac{a(J,T)^{2/(d+2)}}T\Big) .
+\]
+\item If $L$ has a divisor between $w_1R$ and $2w_1R$, the density of the holes that are not dressed is at most $\zeta\,\delta$.
+\item If $m$ is the chemical potential, then
+\[
+ \Big|\,T\log\frac1\delta-\big(-2d+\widehat e_1\,a(J,T)^{2/(d+2)}-m\big)\Big|\le\zeta\,a(J,T)^{2/(d+2)} .
+\]
+\end{enumerate}
+\end{theorem}
+The distance in (a) is $M\,R\,(J+T)^{2/(d+2)}/T$, and this is much larger than the radius of the balls, which is of the order $R$. (c) says that a hole enters the insulator at the price $-2d+\widehat e_1\,a(J,T)^{2/(d+2)}$, the lowest energy of a hole together with its ball. \emph{Up to the leading order of the exponent the holes are an ideal gas of these objects.} In the theory of magnetic semiconductors they are called temperature ferrons \cite{Krivoglaz,Kagan}. For one hole in the Hubbard model at large $U$ one also speaks of a Nagaoka polaron. For the phase diagram this gives the part above $T_2$:
+\begin{corollary}\label{ab:cor:diagram}
+Let $J=0$, $M\ge2$, and let $\nu$, $\zeta$, $w_1$, $w_2$ be as in the theorem. There is $\delta_1>0$, such that for $0<\delta\le\delta_1$, $(1+\nu)\,T_2(\delta)\le T\le M\,T_2(\delta)$ and $L\ge L_0(T)$ the equilibrium state with the mean density $\delta$ is a gas of single holes: the conclusions {\rm(a)} to {\rm(c)} hold.
+\end{corollary}
+\emph{So slightly above $T_2$ the phase that is rich in holes is absent, and nearly all holes are single. In this sense they evaporate one by one.}
+\begin{proof}
+Let $\Lambda_T=(T\log2)^{2/(d+2)}/T$. As in the proof of \cite[Corollary~1.3]{W} $\log\frac1\delta=\big(\frac T{T_2(\delta)}\big)^{d/(d+2)}D_d\,\Lambda_T$. So it lies between $(1+\nu)^{d/(d+2)}D_d\Lambda_T$ and $M\,D_d\Lambda_T$. By \cite[Theorem~1.1(b)]{W} $\log\frac1{\delta_-}\le(1+\zeta')D_d\Lambda_T$ for every $\zeta'>0$, if $T$ is small. So \eqref{ab:eq:range} holds with $MD_d\ge M$ in place of $M$, which makes (a) only stronger, and with $\frac\nu8$ in place of $\nu$. And $T\le MT_2(\delta)$ is small for small $\delta$.
+\end{proof}
+\emph{What we do not say.} The range \eqref{ab:eq:range} does not reach $\delta_-$ itself. Close to the transition large regions of the other phase have a small price for their volume, and one has to compare the surfaces. We also do not say that the law of the places of the holes is the one of Poisson. (For $J=0$ this is true on the scale of their distance. It is shown in the next section.) The theorem gives the exponent of the density, and not the factor in front of it.
+
+\subsection{Cut-offs}
+The units are the ones of Section~\ref{w:sec:setting}. For $\mu=R^2(m+2d)$ the equilibrium state $f$ is the only minimizer of $\cF^\mu=\cF^\mu_\Lambda$ in \eqref{w:eq:F}. We consider numbers $\mu$ with
+\begin{equation}\label{ab:eq:mu}
+ \mu_{\rm c}-M_0\le\mu\le\mu_{\rm c}-\eta',\qquad0<\eta'\le1\le M_0 ,
+\end{equation}
+and write $e_n$, $D=e_1-\kappa$ as in Section~\ref{v:sec:islands}, $\mathsf g=g_d\,\mathsf a^{2/(d+2)}$ and $D(\mu)=e_1-\mu$. By the first step in the proof of \cite[Proposition~7.2]{W} $\abs{\mu_{\rm c}-\kappa}\le\epsilon$. So $\mu<\kappa$ for large $R$, and by \eqref{ab:eq:g}
+\begin{equation}\label{ab:eq:prices}
+ e_n-\mu n\ge D(\mu)+\mathsf g\quad(n\ge2),\qquad D(\mu)\ge D\ge\mathsf g .
+\end{equation}
+In the rest of this section $L\ge L_0(J,T)$, and the torus is so large that the sets $K$ and the balls that occur do not wrap around it.
+$C,c>0$ depend on $d$ and $M_0$ only in this section, and $\epsilon$ denotes numbers that go to zero as $R\to\infty$, for fixed other parameters. We have $R\le R^d\le\mathsf t^{-1}$, and so $\mathsf t\log\mathsf t^{-1}$ and $\mathsf t\log R$ are an $\epsilon$. \emph{Every power of $\mathsf t^{-1}$ is harmless.}
+
+For sets $X$, $X'$ of holes we write $X'\sim X$, if $X'$ arises from $X$ by the hop of one hole to a neighbor.
+\begin{lemma}[Labels]\label{ab:lem:labels}
+Let $\theta_\lambda$ be finitely many real functions of the places $X$ of the holes with $\sum_\lambda\theta_\lambda^2=1$. For a state $g$ let $p_\lambda=\langle\theta_\lambda^2\rangle_g$ and $g_\lambda=p_\lambda^{-1}\theta_\lambda g\theta_\lambda$. Then
+\[
+ \cF^\mu(g)\ge\sum_\lambda p_\lambda\big[\cF^\mu(g_\lambda)+\mathsf t\log p_\lambda\big]-\tfrac12R^2\,\Big\langle\sum_{X'\sim X}\sum_\lambda\big(\theta_\lambda(X')-\theta_\lambda(X)\big)^2\Big\rangle_g .
+\]
+\end{lemma}
+\begin{proof}
+All terms of $\cF^\mu$ except for the hops and the entropy commute with the $\theta_\lambda$. A hop from $X$ to $X'$ gets the factor $\sum_\lambda\theta_\lambda(X)\theta_\lambda(X')=1-\frac12\sum_\lambda(\theta_\lambda(X)-\theta_\lambda(X'))^2$, and its mean value is at most $\frac12(\Prob_g(X)+\Prob_g(X'))$ in absolute value, by the inequality of Schwarz. The sum over the ordered pairs is the last term. The label is a record, so $S(g)\le\sum p_\lambda S(g_\lambda)-\sum p_\lambda\log p_\lambda$ by \cite[Lemma~2.3(a)]{U}.
+\end{proof}
+
+We fix a site $x_0$. Let $0<q\le1$, and let $\varrho\ge0$. For a site $y$ let $e_y=e^{-q\abs{y-x_0}}$ with the distance on the torus in our units, and
+\[
+ E_1(X)=\sum_{y\in X}e_y,\qquad E_2(X)=\sum_{\{y,z\}\subset X}e_ye_z .
+\]
+\begin{lemma}[A cut-off that is paid by its own weight]\label{ab:lem:cutoff}
+Let $i\in\{1,2\}$ and $M_1\ge1$. There is a function $\beta$ of $X$ with values in $[0,\frac\pi2]$ and with the following properties, if $\mathsf t$ is small depending on $q$ and $L$ is large.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\beta=\frac\pi2$, if there are at least $i$ holes at a distance of at most $\varrho$ from $x_0$. If $\beta>0$, then there are at least $i$ holes at a distance of at most $r_0=\frac8q\big(q\varrho+\frac{M_1}{\mathsf t}\big)$ from $x_0$. For $i=1$ we have $\sin\beta\le2e^{q\varrho}E_1$.
+\item $\displaystyle R^2\sum_{X'\sim X}\big(\beta(X')-\beta(X)\big)^2\le Cq^2\big(\sin^2\beta(X)+e^{-2M_1/\mathsf t}\big)$.
+\end{enumerate}
+\end{lemma}
+\emph{A cut-off on a fixed length would cost a multiple of the probability that there are $i$ holes at a larger distance, and this probability is not known. Here the price is a small multiple of the weight $\sin^2\beta$ itself, up to a number that is smaller than all numbers that occur.}
+\begin{proof}
+Let $E_0=e^{-iq\varrho}$. We set $\beta=\frac\pi2$ for $E_i\ge E_0$, $\tan\frac\beta2=\frac{E_i}{E_0}$ for $e^{-M_1/\mathsf t}\le\frac{E_i}{E_0}\le1$, and for smaller $E_i$ let $\beta$ be a linear function of $\log E_i$, which is zero for $E_i\le\frac12E_0e^{-M_1/\mathsf t}$, also for $E_i=0$. In the second range the derivative of $\beta$ with respect to $\log E_i$ is $\sin\beta$. In the third one it is at most $Ce^{-M_1/\mathsf t}$, and $\beta\le2e^{-M_1/\mathsf t}$.
+
+(b) If one hole hops from $y$ to a neighbor, then $e_y$ changes by a factor between $e^{-q/R}$ and $e^{q/R}$. So $\log E_i$ changes by at most $\frac{Cq}R\,\mathsf r_y$ with $\mathsf r_y=e_y/E_1$ for $i=1$ and $\mathsf r_y=e_y\sum_{z\in X,z\ne y}e_z/E_2$ for $i=2$. (If $E_2(X)=0$, then there is at most one hole, and $E_2(X')=0$.) We have $\sum_y\mathsf r_y=i$, and so $\sum_y\mathsf r_y^2\le4$. \emph{This is the reason for these functions: no matter how many holes there are, the sum of the squares is bounded.} Since $\log E_i$ changes by at most $\frac{Cq}R\le1$, $\sin\beta$ changes at most by a constant factor and by $Ce^{-M_1/\mathsf t}$, and (b) follows.
+
+(a) The first claim holds, because $i$ holes at a distance of at most $\varrho$ give $E_i\ge E_0$. Since $\sin\beta\le2\tan\frac\beta2$, the last claim holds in the first two ranges. In the third one let $E_i=v\,E_0e^{-M_1/\mathsf t}$ with $\frac12<v\le1$. Then $\beta\le2e^{-M_1/\mathsf t}(1+\log_2v)$, and $1+\log_2v\le v$. Let $\beta>0$, so $E_i>\frac12E_0e^{-M_1/\mathsf t}$, and assume that there are fewer than $i$ holes at a distance of at most $r_0$. There is at most one hole at a site. So the sum of $e_y$ over all sites is at most $CR^dq^{-d}$, and over the sites with $\abs{y-x_0}>r_0$ it is at most $CR^dq^{-d}e^{-qr_0/2}$. For $i=2$ each pair contains a hole of the second kind. So in both cases $E_i\le CR^{2d}q^{-2d}e^{-qr_0/2}$, and with $\frac{qr_0}2=4q\varrho+\frac{4M_1}{\mathsf t}$ and $R^d\le\mathsf t^{-1}$ this is smaller than $\frac12E_0e^{-M_1/\mathsf t}$ for small $\mathsf t$. This is a contradiction.
+\end{proof}
+
+\begin{lemma}[Comparison]\label{ab:lem:compare}
+Let $f$ be the minimizer of $\cF^\mu$, $\beta$ as in Lemma~\ref{ab:lem:cutoff}, $p=\langle\sin^2\beta\rangle_f>0$ and $g=p^{-1}\sin\beta\,f\,\sin\beta$. For every state $g'$ on $\Lambda$, which as always commutes with $h_\Lambda$,
+\[
+ \cF^\mu(g)-\cF^\mu(g')\le\mathsf t\log\frac ep+Cq^2\Big(1+\frac1p\,e^{-2M_1/\mathsf t}\Big) .
+\]
+\end{lemma}
+\begin{proof}
+Let $g_0$ be the normalized state $\cos\beta f\cos\beta$ and $f'=(1-p)g_0+pg'$. (For $p=1$ the first term is absent.) We have $\cF^\mu(f)\le\cF^\mu(f')\le(1-p)\cF^\mu(g_0)+p\,\cF^\mu(g')$, because the entropy is concave. For the lower bound of $\cF^\mu(f)$ we use Lemma~\ref{ab:lem:labels} for the two functions $\cos\beta$ and $\sin\beta$. The sum of the squares of their changes is at most $(\beta(X)-\beta(X'))^2$. So $p\,(\cF^\mu(g)-\cF^\mu(g'))$ is at most $\mathsf t\,s(p)$ plus the mean of $Cq^2(\sin^2\beta+e^{-2M_1/\mathsf t})$, and $s(p)\le p\log\frac ep$.
+\end{proof}
+
+\subsection{Emptying a neighborhood}
+Now let $g$ be any state on $\Lambda$ for which there is always at least one hole at a distance of at most $r_0$ from $x_0$, where $1\le r_0\le\mathsf t^{-2}$ and $r_0\ge\frac{8}{\mathsf t}$. We empty a neighborhood of $x_0$ and estimate the free energy that is gained. Let $s\ge1$ and $0<\zeta_1\le1$ be fixed numbers, where $s$ is replaced by the next number for which $sR$ is an integer (all bounds are uniform for $s$ in a bounded interval), and let $Q$ run through the cubes of a grid with the side $s$ near $x_0$. The cube that contains $x_0$ is $Q_0$, the \emph{layer} $k$ is the union of the cubes with the distance $k$ from $Q_0$, measured with the largest component of the difference of their positions, and $\mathfrak B_k$ is the union of the layers $0,\dots,k$. Two cubes \emph{touch}, if they have a common point.
+
+\emph{Step 1, a layer with few holes.} Let $k_0=\lceil r_0/s\rceil$, so $\mathfrak B_{k_0}$ contains the ball of the radius $r_0$ around $x_0$. We claim that there is a number $k_0\le k\le2k_0$ with
+\begin{equation}\label{ab:eq:shell}
+ \langle h_{\mathfrak B_{k+7}}\rangle_g\le(1+\zeta_1)\,\langle h_{\mathfrak B_k}\rangle_g .
+\end{equation}
+Otherwise $\langle h_{\mathfrak B_{2k_0+7}}\rangle\ge(1+\zeta_1)^{k_0/7}$. But there are at most $C(r_0R)^d\le\mathsf t^{-C}$ sites in this set, and $k_0\ge\frac8{s\mathsf t}$. This is a contradiction for small $\mathsf t$. \emph{So the holes far away can be separated, although nothing is known about their number.} We fix this $k$, and $\mathfrak B=\mathfrak B_{k+1}$.
+
+\emph{Step 2, the holes in the layers.} Let $\vartheta$ be a function of the sites with values in $[0,\frac\pi2]$, which is zero in $\mathfrak B_k$ and outside of $\mathfrak B_{k+7}$, and also at the sites of the layers $k+1$ and $k+7$ next to these sets, and $\frac\pi2$ in the layers $k+2,\dots,k+6$. The difference between two neighbors is at most $\frac C{sR}$. In the state $g_1$ every hole at $y$ is kept with the amplitude $\cos\vartheta(y)$ and removed with the amplitude $\sin\vartheta(y)$, and a removed hole is replaced by an electron with spin up. The places of the removed holes are recorded, and $g_1$ is the mean over the record. This is the operation in \cite[Section~14.1]{J}. We claim
+\begin{equation}\label{ab:eq:removed}
+ \cF^\mu(g_1)\le\cF^\mu(g)+C\zeta_1\langle h_{\mathfrak B_k}\rangle_g+\epsilon .
+\end{equation}
+The exchange energy does not increase, because $P_{xy}\ge0$ is zero at the holes of $g$. For the kinetic energy of a bond it is shown in the proof of \cite[Lemma~14.1]{J} that
+\[
+ \langle\sT_{xy}\rangle_{g_1}\le\langle\sT_{xy}\rangle_g+3\,\abs{\vartheta(x)-\vartheta(y)}^2\,\langle\sh_x+\sh_y\rangle_g .
+\]
+(If both sites are empty in $g$, the kinetic energy of the bond does not increase, because the hop to a recorded place has the mean zero.) So all bonds together cost at most $R^2\cdot\frac C{s^2R^2}$ for every hole in the layers $k+1,\dots,k+7$. The term $-\mu\langle h_\Lambda\rangle$ increases by at most $C$ for each of these holes, since $\mu\le\mu_{\rm c}\le C$. By \cite[Lemma~2.3(a)]{U} the entropy decreases by at most the entropy of the record, which is a random set with the mean number $\mathsf m\le\zeta_1\langle h_{\mathfrak B_k}\rangle_g$ of elements in a set of at most $\mathsf t^{-C}$ sites. So $\mathsf t$ times this entropy is at most $\mathsf t\,\mathsf m\log(e\mathsf t^{-C}/\mathsf m)\le\epsilon\,\mathsf m+\mathsf t$. This proves \eqref{ab:eq:removed}. In $g_1$ there are no holes in the layers $k+2,\dots,k+6$. \emph{In $\mathfrak B_k$ nothing has changed: $g_1$ and $g$ have the same restriction to this set.} Let $N$ be the number of the holes in $\mathfrak B$ in the state $g_1$. So $N\ge1$ always, and $\langle h_{\mathfrak B_k}\rangle_g\le\langle N\rangle$.
+
+\emph{Step 3, void cubes.} Let $\chi_Q$ be the functions of \cite[Section~3]{J} for the cubes $Q$ of our grid: $\sum_Q\chi_Q^2=1$, $\chi_Q^2\ge2^{-d}$ on $Q$, $\chi_Q=0$ outside of the cubes that touch $Q$, and $\abs{\nabla\chi_Q}\le\frac Cs$. Let $n_Q=\sum_{y\in X}\chi_Q(y)^2$, and $\beta_Q=b_0(n_Q)$ with a fixed smooth function $b_0$ that is zero on $[0,\frac1{32}]$ and $\frac\pi2$ on $[\frac1{16},\infty)$. A label $\lambda$ calls every cube of $\mathfrak B$ occupied or void, and $\theta_\lambda$ is the product of $\sin\beta_Q$ over the occupied cubes and $\cos\beta_Q$ over the void ones. We use Lemma~\ref{ab:lem:labels} for the state $g_1$. For a hop of a hole at $y$ only the numbers $n_Q$ of the cubes that touch the one of $y$ change, each by at most $\frac C{sR}$, and $\sum_\lambda(\theta_\lambda(X)-\theta_\lambda(X'))^2\le\sum_Q(\beta_Q(X)-\beta_Q(X'))^2$. Only the holes in $\mathfrak B$ contribute, since the next layers are empty. So the price is at most $\frac C{s^2}\langle N\rangle$, \emph{and it is zero where there are no holes.}
+
+On the support of $\theta_\lambda$ there is no hole in a void cube, because a hole in $Q$ gives $n_Q\ge2^{-d}\ge\frac18$. For an occupied cube there is a hole in $Q$ or in a cube that touches $Q$. Let $K(\lambda)$ be the union of all cubes whose distance from an occupied cube is at most $3$, in the sense of the layers, and $\mathcal K(\lambda)$ the set of its connected components, where cubes that touch are connected. So $K(\lambda)\subset\mathfrak B_{k+4}$. All holes in $\mathfrak B$ lie in $K(\lambda)$. A cube that touches a component $K$ and does not belong to it is void or lies in one of the layers $k+2,\dots,k+5$, so it contains no hole. Every $K$ contains at least one hole, and if $n_K$ is the number of its holes, it consists of at most $Cn_K$ cubes.
+
+\emph{Step 4, the new state.} For the component $K$ let $\cF'_{K,\mu}$ be the functional \eqref{v:eq:FK} with $\mu$ in place of $\kappa$. Let $g_\lambda$ be the normalized state $\theta_\lambda g_1\theta_\lambda$ and $g_\lambda'$ the product of its restriction to $\Lambda\setminus K(\lambda)$ and of the equilibrium states of the spins without holes on the components. We claim
+\begin{equation}\label{ab:eq:emptied}
+ \cF^\mu(g_\lambda)\ge\cF^\mu(g'_\lambda)+\sum_{K\in\mathcal K(\lambda)}\cF'_{K,\mu}(g_\lambda)-\epsilon\,\langle N\rangle_{g_\lambda} .
+\end{equation}
+The entropy is subadditive. The bonds between $K(\lambda)$ and its complement have in $g_\lambda$ the kinetic energy that is counted in $\cF'_{K,\mu}$, and in $g_\lambda'$ none. Their exchange costs in $g_\lambda$ at most $R^2J\cdot C(sR)^{d-1}\le CR^{-1}s^{d-1}$ for every cube of $K(\lambda)$, and in $g_\lambda'$ it is not positive. In $g_\lambda'$ the component $K$ has the free energy $\mathsf a\abs K-R^2\mathsf A(K)$, where $-\mathsf A(K)$ is the free energy of the spins on $K$. By \cite[Lemma~2.2(a)]{U} $\mathsf A(K)$ is at least the sum of $\mathsf A(Q)$ over the cubes of $K$, and $\mathsf A(Q)\ge a(J,T)\,\#Q-CJ(sR)^{d-1}$. So this costs again at most $\epsilon$ for every cube. \emph{All surfaces belong to cubes near the holes. The boundary of $\mathfrak B$, whose size is a power of $\mathsf t^{-1}$, does not occur.}
+
+Let $g'=\sum_\lambda p_\lambda g'_\lambda$, so $\cF^\mu(g')\le\sum p_\lambda\cF^\mu(g_\lambda')$. We add up Steps 2 to 4, and use a part $\zeta_1\langle N\rangle$ for the entropy of the labels: if $\nu(\lambda)$ is the number of the occupied cubes, then $\nu(\lambda)\le3^dN$ on the support of $\theta_\lambda$, and
+\[
+ \sum_\lambda p_\lambda\big[\zeta_1\,\nu(\lambda)+\mathsf t\log p_\lambda\big]\ge-\mathsf t\log\sum_\lambda e^{-\zeta_1\nu(\lambda)/\mathsf t}=-\mathsf t\,\#\{Q\subset\mathfrak B\}\log\big(1+e^{-\zeta_1/\mathsf t}\big)\ge-\epsilon .
+\]
+The result is
+\begin{equation}\label{ab:eq:gain}
+ \cF^\mu(g)-\cF^\mu(g')\ge\sum_\lambda p_\lambda\sum_{K\in\mathcal K(\lambda)}\cF_{K,\mu}'(g_\lambda)-C\big(\zeta_1+s^{-2}+\epsilon\big)\langle N\rangle-\epsilon .
+\end{equation}
+
+\subsection{The price of the components}
+\begin{lemma}\label{ab:lem:component}
+Let $K$ be a connected union of at most $Cn$ cubes, where $n\le\mathsf t^{-C}$, and let $g$ be a state for which there are always exactly $n\ge1$ holes in $K$, and never a hole outside of $K$ next to $K$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\cF'_{K,\mu}(g)\ge(\eta'-\epsilon)\,n$ for all $\mu$ in \eqref{ab:eq:mu}.
+\item For every $n_2$ and $\zeta_1$ we have $\cF'_{K,\mu}(g)\ge e_n-\mu n-\zeta_1$ for $n\le n_2$, if $R\ge R_0(s,n_2,\zeta_1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) We consider a torus that is divided into $\mathsf N$ equal boxes with an even side of at most $C\,n\,sR$, such that a translate of $K$ fits into each of them without touching the boundary. In each box we put a copy of $g_K$ on the translate of $K$, and on the rest $Y$ of the torus the restriction of the equilibrium state $f_0$ of the spins without holes. As in the proof of Lemma~\ref{w:lem:void} $\cF_Y^{\mu_{\rm c}}\le CR^2J\,\#\partial Y+o(1)V$ for this restriction, and this is at most $\mathsf N\,\epsilon\,n+o(1)V$. There are no holes outside of the copies. So a bond between a site $x$ of a copy and a site outside contributes $\langle\sh_x\rangle$ to the kinetic energy, as in $\cF'_K$, and its exchange energy is not positive. So the free energy of the product is at most $\mathsf N\big(\cF'_{K,\mu_{\rm c}}(g)+\epsilon n\big)+o(1)V$. On the other hand it is at least $-(\mathsf P(\mu_{\rm c})+o(1))V$ by the definition of the pressure. We divide by $\mathsf N$, and let $\mathsf N\to\infty$ at fixed $J$, $T$, $n$ and $K$. The volume of one box is at most $C(ns)^d\le\mathsf t^{-C}$, and by Theorem~\ref{w:thm:pressure} $\mathsf P(\mu_{\rm c})\le e^{-c/\mathsf t}$. So
+\[
+ \cF'_{K,\mu_{\rm c}}(g)\ge-\epsilon\,n-\mathsf t^{-C}e^{-c/\mathsf t}\ge-\epsilon\,n .
+\]
+\emph{At the transition no group of holes has a negative price, because otherwise the pressure would be larger.} Finally $\cF'_{K,\mu}(g)=\cF'_{K,\mu_{\rm c}}(g)+(\mu_{\rm c}-\mu)n$.
+
+(b) This is Lemma~\ref{v:lem:island} for a fixed number of holes: its proof shows $\cF_K'(g)\ge e_n-\kappa n-\frac{\zeta_1}2$ for each $1\le n\le n_2$ and large $R$. Moreover $\cF'_{K,\mu}(g)=\cF'_K(g)+(\kappa-\mu)n$.
+\end{proof}
+\begin{proposition}\label{ab:prop:gain}
+Let $0<\zeta'\le1$. If $\zeta_1$ is small and $s$ is large, depending on $d$, $M_0$, $\eta'$, $\zeta'$, and then $R\ge R_0$ and $L\ge L_0(J,T)$, then for all $\mu$ in \eqref{ab:eq:mu} and all $g$ as above
+\[
+ \cF^\mu(g)-\cF^\mu(g')\ge D(\mu)+\mathsf g\,\Prob_{g_1}(N\ge2)-\zeta' .
+\]
+Moreover, let $\bar D\ge D(\mu)+\mathsf g+2$ be a number that depends on $d$ and $M_0$ only, let $\mathsf q_\lambda$ be the probability of $N=1$ in $g_\lambda$, and $g_{\lambda,1}$ the state $g_\lambda$ under this condition. If $\mathsf q_\lambda>0$, then $K(\lambda)$ has only one component $K$, and we set $\mathsf F_\lambda=\min\big(\cF'_{K,\mu}(g_{\lambda,1}),\bar D\big)$. Then $\mathsf F_\lambda\ge D(\mu)-\zeta'$ and
+\[
+ \cF^\mu(g)-\cF^\mu(g')\ge\sum_\lambda p_\lambda\Big[\mathsf q_\lambda\,\mathsf F_\lambda+(1-\mathsf q_\lambda)\big(D(\mu)+\mathsf g\big)\Big]-\zeta' .
+\]
+\end{proposition}
+\begin{proof}
+The number $n_K$ of the holes in a component $K$ commutes with all terms of $\cF'_{K,\mu}(g_\lambda)$, because the hops through the surface of $K$ have the mean zero. So this number is at least the mean over $n_K$ of the values for the states with a given $n_K$, minus $\mathsf t$ times the entropy of $n_K$. There are at most $\mathsf t^{-C}$ sites, so this is at least $-\epsilon$ for each component, and there are at most $N$ components. If a label has two components, then $N\ge2$, and if $N=1$, there is only one component and $n_K=1$.
+
+Let $n_2=\lceil2\bar D/\eta'\rceil$. For given numbers $n_K\ge1$ with the sum $N$ let $G$ be the sum of the lower bounds in Lemma~\ref{ab:lem:component}, with (b) for $n_K\le n_2$ and with (a) for $n_K>n_2$. In the second case the bound is at least $\bar D$. We claim that $G\ge D(\mu)-\zeta_1$ for $N=1$ and
+\begin{equation}\label{ab:eq:two}
+ G\ge D(\mu)+\mathsf g-2\zeta_1\qquad\text{for }N\ge2 .
+\end{equation}
+If there is one component, this is \eqref{ab:eq:prices} or $\bar D$. If there are at least two components, then each of them gives at least $D(\mu)-\zeta_1>0$, and $2D(\mu)\ge D(\mu)+\mathsf g$. On the other hand, by (a) alone the sum of the prices is at least $\frac12\eta'N$ for large $R$. Let $0<\tau\le1$. If $x\ge x_1$ and $x\ge x_2$, where $x_1\le\bar D$ and $x_2\ge0$, then $x\ge(1-\tau)x_1+\tau x_2\ge x_1-\tau\bar D+\tau x_2$. We use this for the sum of the prices, for $N=1$ with $x_1=\mathsf F_\lambda$ and for $N\ge2$ with the number $x_1$ in \eqref{ab:eq:two}, and always with $x_2=\frac12\eta'N$. So the double sum in \eqref{ab:eq:gain} is at least
+\[
+ \sum_\lambda p_\lambda\Big[\mathsf q_\lambda\mathsf F_\lambda+(1-\mathsf q_\lambda)\big(D(\mu)+\mathsf g\big)\Big]-2\zeta_1-\tau\bar D+\big(\tfrac12\tau\eta'-\epsilon\big)\langle N\rangle .
+\]
+We choose $\tau$ with $\tau\bar D\le\frac{\zeta'}4$, and then $\zeta_1\le\frac{\zeta'}8$ small and $s$ large such that $C(\zeta_1+s^{-2})\le\frac14\tau\eta'$ in \eqref{ab:eq:gain}. Then the terms with $\langle N\rangle$ together are not negative for large $R$, and we get the second claim. The first one follows from it, with $2\zeta'$ in place of $\zeta'$, because $\sum p_\lambda(1-\mathsf q_\lambda)$ is the probability of $N\ge2$ in $g_1$.
+\end{proof}
+
+\subsection{The density of the holes and of the pairs}\label{ab:sec:density}
+\begin{proposition}\label{ab:prop:density}
+Let $0<\zeta'\le1$ and $A\ge1$. For small $J+T$, for $L\ge L_0(J,T)$, for all $\mu$ in \eqref{ab:eq:mu} and all sites $x_0$ let $p_i(\varrho)$ be the probability in the state $f$ that there are at least $i$ holes at a distance of at most $\varrho$ from $x_0$. Then
+\[
+ p_1(\varrho)\le e^{-(D(\mu)-\zeta')/\mathsf t},\qquad p_2(\varrho)\le e^{-(D(\mu)+\mathsf g-\zeta')/\mathsf t}\qquad\text{for }\varrho\le\frac A{\mathsf t} ,
+\]
+and the density $\rho$ of the holes per unit of volume satisfies $e^{-(D(\mu)+\zeta')/\mathsf t}\le\rho\le e^{-(D(\mu)-\zeta')/\mathsf t}$.
+\end{proposition}
+\begin{proof}
+\emph{The upper bounds.} We take Lemma~\ref{ab:lem:cutoff} with a small number $q$ that depends on $\zeta'$, and with $M_1=\bar D$. Let $p=\langle\sin^2\beta\rangle_f\ge p_i(\varrho)$. If $p\le e^{-M_1/\mathsf t}$, there is nothing to show. Otherwise the state $g$ in Lemma~\ref{ab:lem:compare} has always at least $i$ holes at a distance of at most $r_0$ from $x_0$, and $\frac8{\mathsf t}\le r_0\le\mathsf t^{-2}$ for small $\mathsf t$. For $i=2$ we have $N\ge2$ always, because $g_1$ and $g$ agree in $\mathfrak B_k$. So by Proposition~\ref{ab:prop:gain} and Lemma~\ref{ab:lem:compare}
+\[
+ D(\mu)+(i-1)\,\mathsf g-\tfrac{\zeta'}4\le\mathsf t\log\frac ep+Cq^2\big(1+e^{-M_1/\mathsf t}\big) .
+\]
+With $2Cq^2\le\frac{\zeta'}4$ this is the claim for $p_i(\varrho)$, with $\frac34\zeta'$ in place of $\zeta'$ for small $\mathsf t$. The density per site is the probability of a hole at $x_0$, so $\rho\le R^dp_1(0)$, and $R^d\le e^{\zeta'/4\mathsf t}$.
+
+\emph{The lower bound.} $\rho=\rho_L(\mu)$ is the derivative of the convex function $\mathsf P_L$. As in Step 3 of the proof of Theorem~\ref{v:thm:exact}, for $n=1$, with $\mu$ in place of $\mu_{\rm c}$, and with disjoint boxes that fill the torus up to the part $o(1)$ of its volume, we have $\mathsf P_L(\mu)\ge e^{-(D(\mu)+\zeta_3)/\mathsf t}-o(1)$ with $\zeta_3=\frac{\zeta'}8$, where the $o(1)$ does not depend on $\mu$. Let $M_0'\ge M_0$ be so large that $\mu_{\rm c}-M_0'\le-\bar D$. By Lemma~\ref{w:lem:far} $\mathsf P_L(\mu_{\rm c}-M_0')\le e^{-\bar D/\mathsf t}+o(1)$. The upper bound for $\rho_L$ holds in the larger range with $M_0'$ too, and with $\zeta_3$ in place of $\zeta'$. So
+\[
+ \mathsf P_L(\mu-4\zeta_3)\le e^{-\bar D/\mathsf t}+o(1)+\int_{\mu_{\rm c}-M_0'}^{\mu-4\zeta_3}\rho_L(\mu')\dd\mu'\le Ce^{-(D(\mu)+3\zeta_3)/\mathsf t}+o(1) .
+\]
+Since $\mathsf P_L$ is convex, $4\zeta_3\,\rho_L(\mu)\ge\mathsf P_L(\mu)-\mathsf P_L(\mu-4\zeta_3)$, and for small $\mathsf t$ and then large $L$ this is at least $\frac12e^{-(D(\mu)+\zeta_3)/\mathsf t}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ab:thm:gas}, {\rm(a)} and {\rm(c)}]
+\emph{The chemical potential.} Let $\delta$ be in the range \eqref{ab:eq:range}. We choose $M_0$ and $\eta'$ depending on $d$, $M$ and $\nu$, and show that $\mu=R^2(m+2d)$ satisfies \eqref{ab:eq:mu}. The density $\rho_L$ increases with $\mu$, and here it is $R^d\delta$. By \eqref{ab:eq:range} it is at least $e^{-M\mathsf a^{2/(d+2)}/\mathsf t}$, since $a(J,T)^{2/(d+2)}/T=\mathsf a^{2/(d+2)}/\mathsf t$. For $\mu=\mu_{\rm c}-M_0$ it is at most $e^{-(M_0-1)/\mathsf t}$ by Proposition~\ref{ab:prop:density}, because $D(\mu)\ge M_0-\epsilon$, and this is smaller for large $M_0$. By Theorem~\ref{v:thm:exact} $R^d\delta\le R^d\delta_-^{1+\nu}\le\rho_-^{1+\nu}\le e^{-(1+\nu)(D-\zeta'')/\mathsf t}$ for every $\zeta''>0$, if $J+T$ is small. For $\mu=\mu_{\rm c}-\eta'$ the density is at least $e^{-(D+\eta'+\zeta''+\epsilon)/\mathsf t}$. This is larger, if $\eta'$ and $\zeta''$ are small depending on $\nu$ and $D$. So $\mu$ lies between the two numbers.
+
+(c) The claim is $\abs{\mathsf t\log\frac1\delta-D(\mu)}\le\zeta\mathsf a^{2/(d+2)}$ in our units, because $D(\mu)=e_1-\mu$, $e_1=\widehat e_1\,\mathsf a^{2/(d+2)}$ and $\mu=R^2(m+2d)$. This is the last claim of Proposition~\ref{ab:prop:density}, since $\mathsf t\log R$ is an $\epsilon$.
+
+(a) The probability that there is a hole at $x_0$ and another one at a distance of at most $\varrho$ from it is at most $p_2(\varrho)$. The distance in the theorem is $\varrho=M/\mathsf t$ in our units, since $R^{-1}\,(J+T)^{1/(d+2)}/T=R^{-2}/T=1/\mathsf t$. By Proposition~\ref{ab:prop:density} $p_2(\varrho)\le\rho\,e^{-(\mathsf g-2\zeta')/\mathsf t}$, and $\rho=R^d\delta$. For small $\zeta'$ this is the claim.
+\end{proof}
+
+\subsection{The ball}
+\emph{The limit problem for one hole.} We show first that a state of one hole with nearly the smallest energy is close to a ball with one direction of the spins, on the whole space, without a condition on its diameter. Let $\mathsf a\in[\frac12,d]$. We consider triples $(\Gamma,P,O)$ of a measurable set $O\subset\R^d$, projections $P(x)$ of rank one in $\C^2$ for $x\in O$, $P=0$ outside of $O$, and an operator $\Gamma\ge0$ with $\Tr\Gamma=1$ and $P\Gamma=\Gamma$, whose eigenfunctions $G_l$ belong to $H^1$. Let $\Gamma=\sum\nu_l\ket{G_l}\langle G_l\rvert$ and
+\[
+ \mathfrak q(\Gamma)=\sum_l\nu_l\int_{\{G_l\ne0\}}\big(\abs{P\nabla G_l}^2+\alpha_d\abs{(1-P)\nabla G_l}^2\big)\dd x ,
+\]
+where $\alpha_d$ is the number in \cite[Section~1.2]{VI}. The density of the hole is $\varrho_\Gamma(x)=\sum\nu_l\abs{G_l(x)}^2$, and $\nn(x)$ is the unit vector that belongs to $P(x)$. By \cite[(2.1)]{VI} and the inequality of Faber and Krahn $\mathfrak q(\Gamma)+\mathsf a\abs O\ge e_1$.
+\begin{lemma}[Stability]\label{ab:lem:stable}
+For every $\zeta_4>0$ there is $\zeta_5>0$, which depends only on $d$ and $\zeta_4$, such that the following holds for $\mathsf a\in[\frac12,d]$. If $\mathfrak q(\Gamma)+\mathsf a\abs O\le e_1+\zeta_5$, then there are a ball $B$ of the radius $r_1$ and a unit vector $\nn_0$ with
+\[
+ \abs{O\setminus B}+\abs{B\setminus O}\le\zeta_4,\qquad\int_{\R^d\setminus B}\varrho_\Gamma\dd x\le\zeta_4,\qquad\int_{B\cap O}\abs{\nn-\nn_0}^2\dd x\le\zeta_4 .
+\]
+\end{lemma}
+\begin{proof}
+Let $(\Gamma_k,P_k,O_k)$ be a sequence with numbers $\mathsf a_k\to\mathsf a$ for which the left side minus $e_1$ goes to zero. It is enough to find such balls for a subsequence, with errors that go to zero. Let first $\Gamma_k$ have rank one, with the function $G_k$, and let $u_k=\abs{G_k}$. So $\int\abs{\nabla u_k}^2+\mathsf a\abs{\{u_k>0\}}\le\mathfrak q(\Gamma_k)+\mathsf a_k\abs{O_k}+o(1)\to e_1$, and all inequalities between the left side and $e_1$ become equalities in the limit.
+
+\emph{No vanishing.} The norms of $u_k$ in $H^1$ and the volumes $\abs{\{u_k>0\}}$ are bounded, and $\int u_k^2=1$. If the largest value of $\int_{Q}u_k^2$ over all cubes $Q$ of side one went to zero, then the norm of $u_k$ in $L^{2+4/d}$ would go to zero by the inequality of Gagliardo and Nirenberg on these cubes, and with the inequality of H\"older on $\{u_k>0\}$ also $\int u_k^2$. So after translations a subsequence of $u_k$ converges weakly in $H^1$ and strongly in $L^2_{\rm loc}$ to a function $u\ne0$.
+
+\emph{No splitting.} There are radii $\varrho_k\to\infty$ such that $\int_{\abs x<2\varrho_k}u_k^2\to\int u^2=\theta$ and the volume of $\{u_k>0\}$ between the spheres with the radii $\varrho_k$ and $2\varrho_k$ goes to zero, because the volumes are bounded. We cut $u_k$ with two smooth functions $\varphi_k^2+\widetilde\varphi_k^2=1$ on this layer. The cut costs at most $C\varrho_k^{-2}$. Let $V_k'$ and $V_k''$ be the volumes where the two parts are positive, and $t_k'$, $t_k''$ the integrals of the squares of the gradients of the two normalized parts. If $\theta<1$, then
+\[
+ e_1+o(1)\ge\theta\,t_k'+(1-\theta)\,t_k''+\mathsf a(V_k'+V_k'')\ge\theta\,(t_k'+\mathsf aV_k')+(1-\theta)\,(t_k''+\mathsf aV_k'')+(1-\theta)\,\mathsf aV_k' .
+\]
+The first two brackets are at least $e_1$. So $V_k'\to0$, and then $t_k'\to\infty$ by the inequality of Faber and Krahn. This is impossible, since $\theta>0$. So $\theta=1$, and $u_k\to u$ in $L^2$.
+
+\emph{The limit.} We have $\int\abs{\nabla u}^2+\mathsf a\abs{\{u>0\}}\le e_1$, because the gradient is lower semicontinuous, and by the lemma of Fatou for the volume. So $u$ is a minimizer. The symmetric decreasing rearrangement $u^*$ is a minimizer too, so it is the first eigenfunction of a ball of the radius $r_1$, and its gradient is zero only at the center and outside of the ball. By the cases of equality for the rearrangement \cite{BrothersZiemer} $u$ is a translate of $u^*$. Let $B$ be its ball. The volumes $\abs{O_k}$ converge to $\abs B$, and almost every point of $B$ belongs to $\{u_k>0\}\subset O_k$ for large $k$ in the subsequence. This is the first claim. The second one is the convergence in $L^2$. For the directions let $G$ be the weak limit of $G_k$ in $H^1$, so $\abs G=u$. By \cite[Lemma~2.4]{VI} $\mathfrak q$ is lower semicontinuous. So for $G$ we have $\mathfrak q(G)=\int\abs{\nabla u}^2$. In the interior of $B$, where $u$ is positive and continuous, $\chi=G/u$ is a unit vector in $H^1_{\rm loc}$, and by \cite[(2.1), (2.2)]{VI} the difference of the two sides is at least $\alpha_d\int u^2\abs{\nabla\chi}^2$. So $\chi$ is constant. Since $G_k\to G$ almost everywhere, $P_k\to\ket\chi\langle\chi\rvert$ almost everywhere on $B$, and the third claim follows by dominated convergence.
+
+\emph{Higher rank.} In general $\sum_l\nu_l\big(\mathfrak q(G_l)+\mathsf a_k\abs{O_k}\big)\le e_1+o(1)$, and each bracket is at least $e_1$. So there is a set of indices $l$ with the total weight $1-o(1)$ for which the bracket is at most $e_1+o(1)$, uniformly. By the first part each of these $G_l$ has a ball $B_l$ with the three properties. All these balls are close to $O_k$ and so to each other, and we take one of them. The $G_l$ are bounded in $H^1$, so their mass on a set goes to zero with its volume, uniformly in $l$. So the second claim holds with this ball.
+\end{proof}
+
+\begin{lemma}[One hole on the lattice]\label{ab:lem:lattice}
+Let $0<\zeta_2<\frac12$ and $0<w_1\le1$. There is $\zeta_3>0$, which depends only on $d$, $\zeta_2$ and $w_1$, such that for every $s$ and $R\ge R_0(s,\zeta_2,w_1)$ the following holds for all $J\ge0$, $T>0$ with $J+T=R^{-d-2}$. Let $K$ be a connected union of at most $C$ cubes of the side $s$, and let $g$ be a state with exactly one hole in $K$, at the place $y$, and with no hole outside of $K$ next to $K$. If $\cF'_K(g)\le e_1-\kappa+\zeta_3$, then with a probability of at least $1-\zeta_2$ there is a ball $B$ of the radius $r_1$, whose center has a distance of at most $(1+\zeta_2)r_1$ from $y$, such that $s_W\ge(1-\zeta_2)\frac12\#W$ for all windows $W\subset K\cap B$ and $s_W\le\zeta_2\#W$ for all windows $W\subset K\setminus B$.
+\end{lemma}
+\emph{The number $\zeta_3$ does not depend on $s$.} This is important, because $s$ will be chosen after it.
+\begin{proof}
+We fix $s$ and consider a sequence $R\to\infty$ with states for which the assumption holds, with a number $\zeta_3$ that we choose at the end. We have to show that the probability is at least $1-\zeta_2$ for large $R$. For a subsequence $\mathsf a$ converges, and after translations $K$ is always the same set. (The sides $s$ of the cubes and the sides and places of the windows may change a little with $R$, and they converge.)
+
+\emph{Step 1, the labels.} As in the proof of Lemma~\ref{v:lem:island} let $\Lambda_1$ be a torus that contains $K$, and let the state on $\Lambda_1$, which we call $g$ again, be the product of $g_K$ and of the equilibrium state of the spins without holes. Let $\omega$ be the labels there, $\Prob_*$ and $\E_*$ their law and its mean, $\Omega_\omega$ the union of the polarized cells, and $\Gamma'_\omega$ the one-particle density matrix of the hole in $\Omega_\omega$. For $\varsigma=\frac{\zeta_2}{8}$ let $\Omega'_\omega$ be the union of the cells that are not polarized and have a total spin larger than $\varsigma\,\#D$. (The total spin of a cell depends on the label and, by $\frac12$, on whether the hole is in the cell. We take the union over all places of the hole. This changes the volume only by the one of one cell, an $o(1)$.) By the proof of \cite[Lemma~7.3]{U} the free energy of the spins in Step 2 of the proof of Lemma~\ref{v:lem:island} can be improved by $\frac12\varsigma^4\,\E_*\abs{\Omega_\omega'}$. (The cells have sides $l$ with $l\to\infty$ and $l/R\to0$, and this is all that is needed.) So Steps 2 and 3 there give
+\begin{equation}\label{ab:eq:brackets}
+ \E_*\big[\mathcal B_\omega+\tfrac12\varsigma^4\abs{\Omega'_\omega}\big]\le e_1+\zeta_3+o(1),\qquad\mathcal B_\omega=R^2\bar{\mathcal Q}(\Gamma'_\omega)+\mathsf a\abs{\Omega_\omega},\qquad\E_*\,(1-\Tr\Gamma_\omega')=o(1),
+\end{equation}
+where $\bar{\mathcal Q}$ is the form in \cite[Section~5.1]{VI}. \emph{Here the volume of $\Lambda_1$ is fixed, so the errors for a unit of volume are $o(1)$.} By \cite[Lemma~5.1]{VI}, for the part of $\Omega_\omega$ in a fixed cube that contains $K$, $\mathcal B_\omega\ge e_1-o(1)$ for all labels with $\Tr\Gamma'_\omega\ge1-\xi$, if $\xi\to0$ slowly. So by the inequality of Markov there is a set $\mathcal G$ of labels with
+\[
+ \Prob_*(\mathcal G)\ge1-C_\varsigma\zeta_3^{1/2}-o(1),\qquad\Tr\Gamma'_\omega\ge1-\xi,\quad\mathcal B_\omega\le e_1+\zeta_3^{1/2},\quad\abs{\Omega_\omega'}\le\zeta_3^{1/2}\qquad(\omega\in\mathcal G).
+\]
+
+\emph{Step 2, the ball of a label.} Let $\zeta_4>0$. If $\zeta_3$ is small depending on $d$ and $\zeta_4$, and $R$ is large, then for every $\omega\in\mathcal G$ there are a ball $B_\omega$ of the radius $r_1$ and a unit vector $\nn_\omega$ for which the three bounds in Lemma~\ref{ab:lem:stable} hold with $O=\Omega_\omega$, $\varrho_\Gamma$ the scaled density of the hole for the label $\omega$, and $\nn$ the directions of the cells. Otherwise there is a sequence of labels in $\mathcal G$ with $R\to\infty$ for which this is false. By the proof of \cite[Lemma~5.1]{VI} a subsequence has a limit $(\Gamma,P,O)$ with $O=\{\varrho_\Gamma>0\}$ and $\mathfrak q(\Gamma)+\mathsf a\liminf\abs{\Omega_\omega}\le e_1+\zeta_3^{1/2}$. The densities converge in $L^1$, the projections converge almost everywhere on $O$, and almost every point of $O$ belongs to $\Omega_\omega$ for large $R$. The first part $\mathfrak q(\Gamma)+\mathsf a\abs O$ is at least $e_1$. So the volume of $\Omega_\omega\setminus O$ is at most $C\zeta_3^{1/2}+o(1)$. Lemma~\ref{ab:lem:stable} for the limit gives the three bounds with $\frac12\zeta_4$, and so we have them for the sequence with $\zeta_4$, a contradiction.
+
+\emph{Step 3, classes of labels.} Let $B_1,\dots,B_n$ be the balls of the radius $r_1$ whose centers are the points of a fine lattice near $K$. Every $\omega\in\mathcal G$ has a class $c$ with $\abs{B_\omega\setminus B_c}+\abs{B_c\setminus B_\omega}\le\zeta_4$, and the distance of the two centers is at most $\frac{\zeta_2}2r_1$. The number $n$ depends on $s$ and $\zeta_4$, but not on $R$. Let $\mathsf E_c$ and $\mathsf E_{\rm b}$ be the operators that belong to the labels of the class $c$ and to the labels outside of $\mathcal G$, that is, the integrals over these labels in the resolution of the identity. As in \cite[Section~7.4]{U} they are positive, and their sum is one.
+
+Let $\mathsf Q$ be the projection onto the event that there is no ball as in the lemma. It is a function of $y$ and of the numbers $s_W$. If $\mathsf Q$ occurs, then for the class $c$ one of the following events occurs: ($\alpha$) the distance of $y$ from the center of $B_c$ is larger than $(1+\zeta_2)r_1$, ($\beta$) a window $W\subset K\cap B_c$ has $s_W<(1-\zeta_2)\frac12\#W$, ($\gamma$) a window $W\subset K\setminus B_c$ has $s_W>\zeta_2\#W$. For each class $c$ we order these events, and let $\Pi_i=\Pi_{c,i}$ be the projection onto the event that $\mathsf Q$ and the event number $i$ occur, but none of the events before it. So $\mathsf Q=\sum_i\Pi_{c,i}$ for each $c$, and
+\[
+ \langle\mathsf Q\rangle=\sum_c\sum_i\ip{\Pi_ig}{\mathsf E_cg}+\ip{\mathsf Qg}{\mathsf E_{\rm b}g},\qquad\abs{\ip{\mathsf Qg}{\mathsf E_{\rm b}g}}\le\Prob_*(\mathcal G^c)^{1/2}\le C_\varsigma\zeta_3^{1/4}+o(1),
+\]
+where we regard $g$ as a vector in the tensor product with an auxiliary space. The number of the terms in the double sum is fixed. We estimate the terms with ($\alpha$) together, and show that every other term is an $o(1)$ as $R\to\infty$, if $\zeta_4$ is small depending on $\zeta_2$ and $w_1$.
+
+($\alpha$) Let $\Pi_c^{(\alpha)}$ be the projection onto ($\alpha$). It is a function of $y$, so it commutes with the labels, and ($\alpha$) is the first event in the order. So the sum over $c$ of these terms is $\ip{\mathsf Qg}{\mathsf Ag}$ with $\mathsf A=\sum_c\mathsf E_c\Pi_c^{(\alpha)}$ and $0\le\mathsf A\le1$, and it is at most $\langle\mathsf A^2\rangle^{1/2}\le\langle\mathsf A\rangle^{1/2}$. This is the square root of the probability that the label has a class $c$ and that ($\alpha$) occurs for it. In this case $y$ lies outside of $B_\omega$. By the second bound in Step 2, and since $1-\Tr\Gamma'_\omega\le\xi=o(1)$, this probability is at most $\zeta_4+o(1)$.
+
+($\beta$) Let $W\subset K\cap B_c$, and let $W^\circ$ be the union of the cells in $W$. For the state $\Pi_ig$ always $s_{W^\circ}\le(1-\frac{\zeta_2}2)\frac12\#W^\circ$ for large $R$. For a label of the class $c$ the polarized cells fill $W$ up to the volume $2\zeta_4$, and $\int_{W\cap B_\omega\cap\Omega_\omega}\abs{\nn-\nn_\omega}^2\le\zeta_4$. If $\zeta_4$ is small compared with $w_1^d\zeta_2$, and $\tau_0$ is small, then the vector $\mathfrak m$ of \cite[Section~7.2]{U}, the sum of $j_D\nn_D$ over the cells in $W$, has at least the length $(1-\frac{\zeta_2}8)\frac12\#W^\circ$. By the proof of \cite[Lemma~7.4]{U} the probability of this is an $o(1)$ for the state $\Pi_ig$, since the number $k$ there may be taken as large as we like. By the inequality of Schwarz $\abs{\ip{\Pi_ig}{\mathsf E_cg}}\le\ip{\Pi_ig}{\mathsf E_c\Pi_ig}^{1/2}=o(1)$.
+
+($\gamma$) Let $W\subset K\setminus B_c$. For a label of the class $c$ the cells in $W$ that are polarized or belong to $\Omega_\omega'$ have together at most the volume $2\zeta_4+\zeta_3^{1/2}+o(1)$, and this is at most $\frac{\zeta_2}4\abs W$. Let $\mathsf Q_W$ be the projection onto the states in which the cells $D\subset W$ with a total spin larger than $\varsigma\,\#D$ have together at most this volume. The total spins of the cells are functions of the place $y$ and of the label. So $\mathsf Q_W$ commutes with $\mathsf E_c$, and $\mathsf Q_W\mathsf E_c=\mathsf E_c$. In the range of $\mathsf Q_W$ we have $s_W\le\big(\frac{\zeta_2}8+\varsigma+\epsilon\big)\#W<\zeta_2\#W$. $\Pi_i$ is a function of $y$ and of the total spins of the windows, and it commutes with $\mathsf Q_W$. So $\Pi_i\mathsf Q_W=0$, and $\ip{\Pi_ig}{\mathsf E_cg}=\ip{\Pi_ig}{\mathsf Q_W\mathsf E_cg}=0$.
+
+So $\langle\mathsf Q\rangle\le C_\varsigma\zeta_3^{1/4}+\zeta_4^{1/2}+o(1)$. We choose first $\zeta_4$ and then $\zeta_3$ small, such that this is less than $\zeta_2$ for large $R$. They depend on $d$, $\zeta_2$ and $w_1$ only.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ab:thm:gas}{\rm(b)}]
+Let $M_0$ and $\eta'$ be as in the proof of (a) and (c). For $\zeta_2$, small depending on $\zeta$, let $\zeta_3$ be the number in Lemma~\ref{ab:lem:lattice}, and let $\zeta'$ be small depending on $\zeta_2$, $\zeta_3$ and $\mathsf g$. The numbers $\zeta_1$ and $s$ are chosen as in Proposition~\ref{ab:prop:gain}, with $s\ge2w_2+4r_1$, then $q$ is chosen small, such that $Cq^2\le\zeta'$ in Lemma~\ref{ab:lem:compare}, and $\varrho=\frac1q$. At last $J+T$ is small.
+
+We use the state $g$ in Lemma~\ref{ab:lem:compare} for $i=1$ and $M_1=\bar D+1$. By Proposition~\ref{ab:prop:density} $p\ge p_1(\varrho)\ge\rho R^{-d}\ge e^{-(D(\mu)+\zeta')/\mathsf t}$ for small $\mathsf t$, so Lemma~\ref{ab:lem:compare} gives
+\[
+ \cF^\mu(g)-\cF^\mu(g')\le D(\mu)+3\zeta' .
+\]
+We compare this with Proposition~\ref{ab:prop:gain}. Since $\mathsf F_\lambda\ge D(\mu)-\zeta'$, we get
+\[
+ \sum_\lambda p_\lambda\Big[\mathsf q_\lambda\big(\mathsf F_\lambda-D(\mu)+\zeta'\big)+(1-\mathsf q_\lambda)\,\mathsf g\Big]\le5\zeta' ,
+\]
+and all terms are not negative. So the probability of $N\ge2$ in $g_1$ is at most $5\zeta'/\mathsf g$. We have $\cF_{K,\mu}'(g_{\lambda,1})=\cF_K'(g_{\lambda,1})+\kappa-\mu$. So $\cF'_K(g_{\lambda,1})>e_1-\kappa+\zeta_3$ implies $\mathsf F_\lambda>D(\mu)+\zeta_3$, if $\zeta_3\le1$, and the sum of $p_\lambda\mathsf q_\lambda$ over these labels is at most $5\zeta'/\zeta_3$. For the other labels we use Lemma~\ref{ab:lem:lattice} for $g_{\lambda,1}$. The set $K$ contains all windows with a distance of at most $w_2$ from the hole, and the ball. In fact, there is an occupied cube $Q$ that is equal to the cube of the hole or touches it, and $K$ contains all cubes at a distance of at most $3$ from $Q$.
+
+Let $\mathsf B$ be the event that there is exactly one hole at a distance of at most $\varrho$ from $x_0$ and that this hole is not dressed. It is a function of the holes in the ball of the radius $\varrho$ and of the total spins of windows in $\mathfrak B_k$, since $r_0\ge8\varrho+\frac8{\mathsf t}$. So it has the same probability in $g$ and in $g_1$. In $g_1$ its probability is the mean of the ones in the states $g_\lambda$ with the weights $p_\lambda$, because the $\theta_\lambda$ commute with it. So it is at most $\frac{5\zeta'}{\mathsf g}+\frac{5\zeta'}{\zeta_3}+\zeta_2\le2\zeta_2$, if $\zeta'$ is small. On $\mathsf B$ we have $\sin\beta=1$. So
+\[
+ \Prob_f(\mathsf B)=p\,\Prob_g(\mathsf B)\le2\zeta_2\,p .
+\]
+It remains to compare $p$ with the density. By Lemma~\ref{ab:lem:cutoff}(a) $\sin^2\beta\le C\min(1,e^{q\varrho}E_1)\le C\sum_{y\in X}\min\big(1,e^{q(\varrho-\abs{y-x_0})}\big)$, and so $p\le C\rho\,\big(\varrho^d+q^{-d}\big)\le C\rho\,\varrho^d$.
+
+Let $\rho_{\rm b}$ be the density of the holes that are not dressed, per unit of volume. We take the mean over all sites $x_0$. The mean number of these holes in the ball of the radius $\varrho$ is $\rho_{\rm b}\,(\omega_d\varrho^d+\epsilon)$, and it is at most the mean of $\Prob_f(\mathsf B)$ plus the mean number of the holes in the ball, if there are at least two of them. The last number is at most $CR^d\varrho^d\,p_2(\varrho)\le\zeta_2\,\rho\,\varrho^d$ by Proposition~\ref{ab:prop:density}. So $\rho_{\rm b}\le C\zeta_2\,\rho$, and this is at most $\zeta\rho$, if $\zeta_2$ is small. (If $\zeta_2\le\zeta$, then a hole that is dressed for $\zeta_2$ is dressed for $\zeta$.)
+\end{proof}
+
+
+\section{The ideal gas at infinite repulsion}\label{ag:sec:ideal}
+For $J=0$ more can be said. The spins without holes are independent then, so two holes that are far from each other do not feel each other at all. \emph{We show that the holes above $T_2$ are an ideal gas, with the factor in front of the exponential, and that on the scale of their distance their places have the law of Poisson, up to a small error.} In this section $J=0$. So the model is the Hubbard model with infinite repulsion, and
+\begin{equation}\label{ag:eq:units}
+ R=T^{-1/(d+2)},\qquad\mathsf t=R^2T=R^{-d},\qquad\mathsf a=\log2 .
+\end{equation}
+
+\subsection{The theorem}
+\emph{One hole.} Let
+\begin{equation}\label{ag:eq:z}
+ \mathsf z_L(T)=\frac1{N\,2^N}\,\Tr_1\,e^{-H/T},\qquad\mathsf z(T)=\lim_{L\to\infty}\mathsf z_L(T),
+\end{equation}
+where $\Tr_1$ is the trace over the states with one hole on the torus. This is the partition function of one hole, for each site, divided by the one of the spins without holes. The limit exists: the coefficient of $T^{-k}$ in the expansion of the exponential is $\frac1{k!}$ times a sum over the closed walks of the hole with $k$ steps. There are at most $(2d)^k$ of them for each starting point, and for $L>k$ the sum does not depend on $L$. (A closed walk permutes the electrons on its way. With the rule for the signs of Nagaoka \cite{Nagaoka} a walk $\gamma$ contributes the positive number $2^{-1-\tau_\gamma}$, where $\tau_\gamma$ is the smallest number of transpositions whose product is this permutation. We do not use this.)
+
+Let the pressure be $\mathsf p(m,T)=T\lim_{L\to\infty}\frac1N\log\sum_h\Tr_h\,e^{-(H-mh)/T}-T\log2$. It is zero without holes.
+\begin{theorem}[Ideal gas]\label{ag:thm:ideal}
+Let $d=2$ or $3$, $J=0$, $0<\nu\le1$, $0<\zeta<\frac12$ and $M\ge1$. There is $T_{\rm id}>0$, which depends only on these numbers, such that for $0<T\le T_{\rm id}$ and
+\[
+ 0<\delta\le\delta_-^{\,1+\nu}
+\]
+the following holds in the equilibrium state with the mean density $\delta$ and the chemical potential $m$ on the torus of the side $L\ge L_0(T,\delta)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item The equation of state is the one of an ideal gas of single holes:
+\[
+ (1-\zeta)\,e^{m/T}\mathsf z(T)\le\delta\le(1+\zeta)\,e^{m/T}\mathsf z(T),\qquad(1-\zeta)\,T\delta\le\mathsf p(m,T)\le(1+\zeta)\,T\delta .
+\]
+\item Let $A_1,\dots,A_n$, $n\le M$, be disjoint cubes of sites, each with at most $M/\delta$ sites and all of them in one cube with at most $M/\delta$ sites. Then the joint law of the numbers of the holes in $A_1,\dots,A_n$ differs by at most $\zeta$, in the distance of the total variation, from the law of independent Poisson variables with the means $\delta\,\#A_1,\dots,\delta\,\#A_n$.
+\end{enumerate}
+\end{theorem}
+\emph{So the holes are distributed like the points of a Poisson process, if one looks at them on the scale of their distance.} By Theorem~\ref{ab:thm:gas}, for densities that are not too small, nearly every point carries a ball of nearly parallel spins, whose radius is much smaller. For $T\ge(1+\nu)T_2(\delta)$ and $T\le T_{\rm id}$ the condition on $\delta$ is satisfied with another number $\nu$, as in Corollary~\ref{ab:cor:diagram}, and there is no lower bound for $\delta$ here. The number $\mathsf z(T)$ belongs to the problem of one hole in random spins. By the last claim of Lemma~\ref{ag:lem:two} below $T\log\mathsf z(T)=2d-(\widehat e_1+o(1))(T\log2)^{2/(d+2)}$ for $T\to0$. For $J>0$ our proof does not work, because it needs large cubes, and there the exchange at their surfaces is not small compared with $T$.
+
+\subsection{Weights}
+We use the units and the functional \eqref{w:eq:F}. For $J=0$ the energy is $\mathsf T_\Lambda=R^2\sum\sT_{xy}\ge0$, and since $\mathsf t\,\#Y=\abs Y$,
+\[
+ \cF^\mu(f)=\langle\mathsf T_\Lambda\rangle_f-\mu\langle h_\Lambda\rangle_f+V\log2-\mathsf t\,S(f) .
+\]
+\emph{A region without holes has at least the free energy zero, for every shape and without an error at its surface, and exactly zero, if the spins in it are independent and random.} Let $\cF'_{K,\mu}$ be the functional \eqref{v:eq:FK} for $J=0$ with $\mu$ in place of $\kappa$. If $g_K$ is a state on $K$ and $g$ its product with random spins on $\Lambda\setminus K$, then $\cF^\mu(g)=\cF'_{K,\mu}(g)$. Let
+\begin{equation}\label{ag:eq:zmu}
+ z=z_L(\mu)=\frac1V\,2^{-N}\,\Tr_1\,e^{-(\mathsf T_\Lambda-\mu)/\mathsf t} .
+\end{equation}
+With $\mu=R^2(m+2d)$ we have $\frac1{\mathsf t}(\mathsf T_\Lambda-\mu h)=\frac1T(H-mh)$, so $R^{-d}z=e^{m/T}\mathsf z_L(T)$.
+\begin{lemma}[One hole]\label{ag:lem:one}
+Let $A$ be a set of sites, and $g$ a state on $\Lambda$ with exactly one hole, which is always in $A$. Then $\cF^\mu(g)\ge-\mathsf t\log\big(z\,\abs A\big)$.
+\end{lemma}
+\begin{proof}
+Let $P_A$ be the projection onto the states with one hole that lies in $A$, and $X=\frac1{\mathsf t}(\mathsf T_\Lambda-\mu)$ on the states with one hole. By the variational principle $\cF^\mu(g)\ge-\mathsf t\log\big(2^{-N}\Tr P_Ae^{-P_AXP_A}\big)$, where the last trace is over the range of $P_A$. By the inequality of Berezin \cite{Berezin} it is at most $\Tr P_Ae^{-X}P_A$. This trace is $\frac{\#A}N\Tr_1e^{-X}$ by the invariance under translations.
+\end{proof}
+Let $\mu_1=\mu_{\rm c}-\eta'$ with $0<\eta'\le1$. We consider all $\mu\le\mu_1$. \emph{There is no lower bound for $\mu$ now.}
+\begin{lemma}[At least two holes]\label{ag:lem:two}
+There is $c_1>0$, which depends on $d$ and $\eta'$ only, such that for small $T$, depending on $d$ and $\eta'$, and for $L\ge L_0(T)$, where $L_0(T)$ does not depend on $\mu$, the following holds. Let $K$ be a connected union of $k$ cubes (or boxes) of a rectangular grid, with sides between $\mathsf t^{-1}$ and $2\mathsf t^{-1}$, and let $g$ be a state for which there are always at least $\max(2,2^{-d}k)$ holes in $K$ and never a hole outside of $K$ next to $K$. Then for $\mu\le\mu_1$
+\[
+ \cF'_{K,\mu}(g)\ge-\mathsf t\log z+\tfrac12\mathsf g+2c_1k .
+\]
+Moreover $e^{-(D(\mu)+\epsilon)/\mathsf t}\le z\le e^{-(D(\mu)-\epsilon)/\mathsf t}$.
+\end{lemma}
+\begin{proof}
+Let first $\mu=\mu_1$. We use Steps 3 and 4 of Section~\ref{ab:sec:gas} for small cubes of the side $s$ and for the state $g$ on $K$. (Outside of $K$ we take random spins. No layer has to be emptied, because there are no holes outside of $K$. We use a grid of boxes on $\Lambda$ whose sides in the lattice are $sR$ or $sR+1$. For large $L$ there is such a grid, and nothing changes in Section~\ref{ab:sec:gas}. So the sets $K(\lambda)$ may be larger than $K$, and outside of $K$ they contain only random spins, which contribute nothing.) For $J=0$ there is no error at the surfaces, and we get as in \eqref{ab:eq:gain}
+\[
+ \cF'_{K,\mu_1}(g)\ge\sum_\lambda p_\lambda\sum_{K'\in\mathcal K(\lambda)}\cF'_{K',\mu_1}(g_\lambda)-C(\zeta_1+s^{-2})\langle n\rangle-\epsilon ,
+\]
+where $n$ is the number of the holes in $K$. The entropy of the labels costs at most $\mathsf t\,k\,\mathsf t^{-C}e^{-\zeta_1/\mathsf t}\le\epsilon\,k\le\epsilon\,\langle n\rangle$. As in the proof of Proposition~\ref{ab:prop:gain}, with a small number $\zeta'$ that depends on $d$, the right side is at least $D(\mu_1)+\mathsf g-\zeta'+c\,\tau\eta'\langle n\rangle$ with the number $\tau$ there, since there are always at least two holes.
+
+There the size of $K$ is used at two places. \emph{The first one} is the entropy of the number $n_{K'}$ of the holes in a component $K'$, which is measured there. For large $K$ we estimate it in another way. The number $n_{K'}$ is an integer that is at least one. Among all laws on the integers $\ge1$ with a given mean value $\bar n$ the geometric one has the largest entropy, $\bar n\,s(1/\bar n)$ with $s(u)=-u\log u-(1-u)\log(1-u)\le\log2$. So for all components together the entropy costs at most $\mathsf t\log2\cdot\langle n\rangle\le\epsilon\,\langle n\rangle$, whatever the size of $K$ is. This is contained in the last term.
+
+\emph{The second place} is Lemma~\ref{ab:lem:component}(a), which is used for components $K'$ with at most $\mathsf t^{-C}$ holes. \emph{For $J=0$ it holds for any number $n'$ of holes in $K'$.} We divide the torus by planes into boxes with sides between $\mathsf t^{-2}$ and $2\mathsf t^{-2}$, and remove the holes at a distance of at most one from the planes as in Step 2 of Section~\ref{ab:sec:gas}. For a suitable position of the planes there are in the mean at most $C\mathsf t^2n'$ holes at a distance of at most two from them. The record is a subset of a set of at most $C_sR^dn'$ sites, so by Lemma 2.3(b) of \cite{U} its entropy is at most $C\mathsf t^2n'\log(C_sR^d\mathsf t^{-2})$, because $\mathsf m\log(e\,\#Z/\mathsf m)$ increases with $\mathsf m\le\#Z$, and the number $n'$ cancels in the logarithm. So the removal costs at most $\epsilon\,n'$. Then no hop connects two boxes, and we replace the state by the product of its restrictions to the boxes. For $J=0$ this costs nothing. For each box the periodic copies in the proof of Lemma~\ref{ab:lem:component}(a) show, for any numbers of holes in it, that the functional with $\mu_{\rm c}$ is at least $-\mathsf t^{-C}e^{-c/\mathsf t}$. At most $Cn'$ boxes meet $K'$, and the other ones contribute nothing. So $\cF'_{K',\mu_{\rm c}}\ge-\epsilon\,n'$.
+
+Since $n\ge2^{-d}k$, this gives $\cF'_{K,\mu_1}(g)\ge D(\mu_1)+\frac34\mathsf g+3c_1k$.
+
+For $\mu<\mu_1$ we have $\cF'_{K,\mu}(g)=\cF'_{K,\mu_1}(g)+(\mu_1-\mu)\langle n\rangle$ with $\langle n\rangle\ge1$, and $D(\mu)=D(\mu_1)+\mu_1-\mu$. So the bound holds with $D(\mu)$ for all $\mu\le\mu_1$.
+
+It remains to compare $D(\mu)$ with $z$. The quotient of $z$ and $e^{\mu/\mathsf t}$ does not depend on $\mu$, so we may take $\mu=\mu_1$. The state with one hole in Step 3 of the proof of Theorem~\ref{v:thm:exact} lives in a set $A$ with a bounded volume, and its functional is at most $e_1-\mu_1+\epsilon$. By Lemma~\ref{ag:lem:one} $z\ge\abs A^{-1}e^{-(D(\mu_1)+\epsilon)/\mathsf t}$. On the other hand let $\gamma$ be the equilibrium state with one hole on $\Lambda$, so $\cF^{\mu_1}(\gamma)=-\mathsf t\log(zV)$. We divide $\Lambda$ into cubes $Q$ of the side $s$ and use Lemma~\ref{ab:lem:labels} for the functions $\chi_Q(y)$ of the place $y$ of the hole, $\sum_Q\chi_Q^2=1$. The price is at most $Cs^{-2}$. By the invariance under translations the label $Q$ has the probability $\frac{s^d}V$ (for tori that are divided into equal cubes, which is enough, since $z_L$ converges). So $-\mathsf t\log(zV)\ge\min_Q\cF^{\mu_1}(\gamma_Q)-\mathsf t\log\frac V{s^d}-Cs^{-2}$, and $\cF^{\mu_1}(\gamma_Q)\ge e_1-\mu_1-\epsilon$ for fixed $s$ by Lemma~\ref{ab:lem:component}(b) with $n=1$, where $K$ is the union of the cubes that touch $Q$. (The region outside of $K$ has at least the free energy zero.) We let $s\to\infty$ slowly.
+\end{proof}
+
+\subsection{Large cubes}\label{ag:sec:proof}
+Let $\ell=\mathsf t^{-1}$ and $\varsigma=\mathsf t^{1/4}$. We divide the torus into cubes (or boxes) $Q$ with sides between $\ell$ and $2\ell$, which are arranged in a rectangular grid. As before we use functions $\chi_Q$ with $\sum_Q\chi_Q^2=1$, but now with a \emph{thin} layer: $\chi_Q=0$ at a distance of more than $\varsigma\ell$ from $Q$, $\chi_Q=1$ at the points of $Q$ with a distance of more than $\varsigma\ell$ from the other cubes, $\chi_Q^2\ge2^{-d}$ on $Q$, and $\abs{\nabla\chi_Q}\le\frac C{\varsigma\ell}$. The numbers $n_Q$, the labels occupied and void, and $\theta_\lambda$ are defined as in Step 3 of Section~\ref{ab:sec:gas}. So by Lemma~\ref{ab:lem:labels} the labels cost at most
+\[
+ \frac C{(\varsigma\ell)^2}\,\langle h_\Lambda\rangle_f=C\,\mathsf t^{3/2}\,\langle h_\Lambda\rangle_f .
+\]
+\emph{This is small compared with $\mathsf t$ for each hole, and here large cubes are needed.} Let $\mathcal K(\lambda)$ be the set of the connected components of the union of the occupied cubes. All holes lie in these components, and no hole outside of a component $K$ is next to $K$. So in the state $f_\lambda$ the number $n_K$ of the holes in $K$ is conserved by the hops. We add to the label $\lambda$ for each $K$ the information if $n_K=1$ or $n_K\ge2$. This does not change the energy, because a hop between two configurations in the support of $\theta_\lambda$ does not change any of the numbers $n_K$. The probabilities $p_\lambda$ are now the ones of these finer labels.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $K$ is one cube $Q$ and $n_K=1$. We say that $K$ is \emph{simple}. The hole is in $Q$.
+\item $K$ consists of $k\ge2$ cubes and $n_K=1$. For each of these cubes there is a hole in the support of $\chi_Q$. So the hole lies in the intersection of the supports, $k\le2^d$, and the volume of the intersection is at most $C\varsigma\ell^d$.
+\item $n_K\ge2$. A hole lies in the supports of at most $2^d$ of the functions $\chi_Q$. So $K$ consists of at most $2^dn_K$ cubes.
+\end{enumerate}
+Let $\mu'=\mu+C\mathsf t^{3/2}$, where the last term is the price of the labels for one hole. By the subadditivity of the entropy, and since the region without holes has at least the free energy zero,
+\begin{equation}\label{ag:eq:lower}
+ \cF^\mu(f)\ge\sum_\lambda p_\lambda\Big[\sum_{K\in\mathcal K(\lambda)}\cF'_{K,\mu'}(f_\lambda)+\mathsf t\log p_\lambda\Big]\ge\mathsf t\sum_\lambda p_\lambda\log\frac{p_\lambda}{w_\lambda},\qquad w_\lambda=\prod_{K\in\mathcal K(\lambda)}w_K .
+\end{equation}
+Here $w_K=e^{C\mathsf t^{1/2}}z\,\abs Q$ in the case (i), $w_K=Cz\,\varsigma\ell^d$ in the case (ii), by Lemma~\ref{ag:lem:one} for the product of $(f_\lambda)_K$ and of random spins, and $w_K=z\,e^{-(\frac14\mathsf g+2c_1k)/\mathsf t}$ in the case (iii), by Lemma~\ref{ag:lem:two}, where $z=z_L(\mu)$ and $z_L(\mu')=e^{C\mathsf t^{1/2}}z$.
+
+\emph{Marks.} Two occupied cubes belong to the same component, if they can be connected by a chain of occupied cubes that touch each other. A label $\lambda$ is the same as the set of its components, together with the information for each of them if $n_K=1$ or $n_K\ge2$. We order the cubes, and put a mark on the first cube of every component $K$, of the type 1 if $K$ is simple, and of the type 2 otherwise. So every cube $Q$ has one of three values, no mark or a mark of the type 1 or 2, and this configuration $\widehat\lambda$ is a function of $\lambda$. Let $\widehat p$ be its law. A cube belongs to at most $C^k$ connected sets of $k$ cubes. So the sum of $w_\lambda$ over all $\lambda$ with the same $\widehat\lambda$ is at most the product over the marked cubes of $W_Q^{(1)}=e^{C\mathsf t^{1/2}}z\abs Q$ or
+\[
+ W_Q^{(2)}=Cz\,\varsigma\ell^d+\sum_{k\ge1}C^kz\,e^{-(\frac14\mathsf g+2c_1k)/\mathsf t}\le C\,\mathsf t^{1/4}\,z\abs Q
+\]
+for small $\mathsf t$. Let $W_Q=W_Q^{(1)}+W_Q^{(2)}\le(1+C\mathsf t^{1/4})z\abs Q$, and let $\widehat q$ be the law for which the cubes are independent and have no mark with the probability $(1+W_Q)^{-1}$ and a mark of the type $i$ with the probability $W_Q^{(i)}(1+W_Q)^{-1}$. By the convexity of $x\log x$, \eqref{ag:eq:lower} implies for every state $f$ and every $\mu\le\mu_1-C\mathsf t^{3/2}$
+\begin{equation}\label{ag:eq:entropy}
+ \frac1{\mathsf t}\,\cF^\mu(f)\ge\mathsf S(\widehat p\,|\,\widehat q)-\sum_Q\log(1+W_Q)\ge\mathsf S(\widehat p\,|\,\widehat q)-(1+C\mathsf t^{1/4})\,zV ,
+\end{equation}
+where $\mathsf S(\widehat p\,|\,\widehat q)=\sum\widehat p\log\frac{\widehat p}{\widehat q}\ge0$ is the relative entropy.
+
+\subsection{Proof of the theorem}
+\emph{The pressure.} \eqref{ag:eq:entropy} gives $\mathsf P_L(\mu)\le(1+C\mathsf t^{1/4})\,\mathsf t\,z$. We show the opposite bound for large $L$. Let $\gamma$ be the equilibrium state with one hole on $\Lambda$, so $\cF^\mu(\gamma)=-\mathsf t\log(zV)$. We use Lemma~\ref{ab:lem:labels} for the functions $\chi_Q(y)$ of the place of the hole. With $p_Q=\langle\chi_Q^2\rangle_\gamma=N^{-1}\sum_{y\in\Lambda}\chi_Q(y)^2$ we get
+\[
+ \sum_Qp_Q\big[\cF^\mu(\gamma_Q)+\mathsf t\log(zVp_Q)\big]\le C\mathsf t^{3/2} .
+\]
+So there is a cube $Q$ with $\cF^\mu(\gamma_Q)\le-\mathsf t\log(zVp_Q)+C\mathsf t^{3/2}$, and $Vp_Q\ge(1-C\varsigma)\abs Q$. The hole of $\gamma_Q$ is in a box $B$ with $\abs B\le(1+C\varsigma)\abs Q$ and not next to its boundary, and $\cF'_{B,\mu}(\gamma_Q)\le\cF^\mu(\gamma_Q)$. We cover a large torus with disjoint translates of $B$, up to the part $\varsigma$ of its volume. In each of them we take the state $(\gamma_Q)_B$ with the probability $p$ and random spins with the probability $1-p$, independently. The boxes with a hole can be recognized, so the functional is $p\,\cF'_{B,\mu}(\gamma_Q)-\mathsf t\,s(p)$ for each box, and for the best $p$ this is $-\mathsf t\log(1+e^{-\cF'_{B,\mu}(\gamma_Q)/\mathsf t})$. The exponential is at least $(1-C\mathsf t^{1/4})z\abs B$, and $z\abs B\le e^{-c/\mathsf t}$ by Lemma~\ref{ag:lem:two}. So
+\begin{equation}\label{ag:eq:pressure}
+ (1-C\mathsf t^{1/4})\,\mathsf t\,z\le\mathsf P_L(\mu)\le(1+C\mathsf t^{1/4})\,\mathsf t\,z\qquad(\mu\le\mu_1-C\mathsf t^{3/2},\ L\ge L_0(T)) .
+\end{equation}
+
+\emph{{\rm(a)}} The density $\rho$ of the holes per unit of volume is the derivative of the convex function $\mathsf P_L$, and $z_L(\mu+\eta\mathsf t)=e^\eta z_L(\mu)$. With $\eta=\mathsf t^{1/8}$
+\[
+ \rho\le\frac{\mathsf P_L(\mu+\eta\mathsf t)-\mathsf P_L(\mu)}{\eta\mathsf t}\le z\,\frac{e^\eta-1+C\mathsf t^{1/4}}\eta\le(1+C\mathsf t^{1/8})\,z ,
+\]
+and the lower bound $\rho\ge(1-C\mathsf t^{1/8})z$ follows in the same way from $\mathsf P_L(\mu)-\mathsf P_L(\mu-\eta\mathsf t)$. By Proposition~\ref{ab:prop:density}, as in the proof of Theorem~\ref{ab:thm:gas}, the density is at least $\delta_-^{1+\nu}$ at $\mu=\mu_1-\frac12\eta'$, if $\eta'$ is small depending on $\nu$ and $d$, and $T$ is small. So a density $\delta\le\delta_-^{1+\nu}$ belongs to a number $\mu\le\mu_1-\frac12\eta'$. For small $T$ then also $\mu+\eta\mathsf t\le\mu_1-C\mathsf t^{3/2}$, and \eqref{ag:eq:pressure} can be used at this point. Finally $\delta=R^{-d}\rho$, $R^{-d}z=e^{m/T}\mathsf z_L(T)$, $\mathsf z_L(T)\to\mathsf z(T)$, and $\mathsf p=T\lim\mathsf P_L$, because the energies are measured in units of $R^{-2}$ and $R^{-d-2}=T$. Since $\mathsf t\,\rho=\delta$, this proves (a).
+
+\emph{{\rm(b)}} The state $f$ is the minimizer, so $\cF^\mu(f)=-\mathsf P_L(\mu)V$. By \eqref{ag:eq:entropy} and \eqref{ag:eq:pressure}
+\[
+ \mathsf S(\widehat p\,|\,\widehat q)\le C\,\mathsf t^{1/4}\,zV .
+\]
+\emph{The law of the marks is close to independent marks, up to a small error for each hole.} Let $\mathsf Q$ be the cube that contains $A_1,\dots,A_n$, enlarged by $8\ell$ in each direction. Its volume is at most $\frac{C_M}\rho$, since $\rho^{-1/d}$ is large compared with $\ell$. For large $L$ there are at least $c_M\rho V$ translates $\mathsf Q_j$ of $\mathsf Q$ in the torus with distances of at least $8\ell$ from each other. $\widehat q$ is a product, so the relative entropy is superadditive, and there is a $j$ for which the laws of the marks in the cubes $Q\subset\mathsf Q_j$ have a relative entropy of at most $C_M\mathsf t^{1/4}$. By the inequality of Pinsker their distance in total variation is at most $C_M\mathsf t^{1/8}$. The state $f$ is invariant under translations. So the joint law of the numbers of the holes in $A_1,\dots,A_n$ does not change, if all $A_i$ are translated together. We translate them, and not the grid, such that $\mathsf Q$ becomes $\mathsf Q_j$, and write $\mathsf Q$ again. All bounds below hold for every position of the $A_i$ in the grid.
+
+\emph{Nearly all holes are simple.} We consider the joint law of the places $X$ of the holes and of the labels, that is, the law of $X$ in the state $f$ times $\theta_\lambda(X)^2$. Let $n_1$ be the number of the marks of the type 1 in the cubes $Q\subset\mathsf Q$. Each of them belongs to exactly one hole, which lies in the same cube. For $\widehat q$ the number $n_1$ is a sum of independent variables with values $0$ and $1$, and its mean is at least $(1-C\mathsf t^{1/4})z\abs{\mathsf Q}-e^{-c/\mathsf t}$ and at most $C_M$. (The cubes that are not contained in $\mathsf Q$ are near its boundary, and $z\,\ell\,\rho^{-(d-1)/d}\le e^{-c/\mathsf t}$.) So with $k_{\mathsf t}=\log\frac1{\mathsf t}$ the mean of $(n_1-k_{\mathsf t})_+$ is at most $C_M\mathsf t^{1/8}$ for $\widehat q$, and in the state $f$ the mean of $n_1$ is at least the one of $\min(n_1,k_{\mathsf t})$, which is at least $z\abs{\mathsf Q}-C_M\mathsf t^{1/8}\log\frac1{\mathsf t}$. But the mean number of all holes in $\mathsf Q$ is $\rho\abs{\mathsf Q}\le z\abs{\mathsf Q}+C_M\mathsf t^{1/8}$ by (a). So in the state $f$ the mean number of the holes in $\mathsf Q$ that do not belong to a mark of the type 1 is at most $C_M\mathsf t^{1/8}\log\frac1{\mathsf t}$. \emph{So we do not have to look at the other components, which could be large.}
+
+The mean number of the holes at a distance of at most $4\ell$ from the boundary of one of the cubes $A_i$ is at most $C_M\,\rho\,\ell\,\rho^{-(d-1)/d}=C_M\,\ell\rho^{1/d}\le e^{-c/\mathsf t}$. So with the probability $1-C_M\mathsf t^{1/8}\log\frac1{\mathsf t}$ the number of the holes in $A_i$ is the number of the marks of the type 1 in the cubes $Q\subset A_i$, for all $i$. For $\widehat q$ these are sums of independent variables with values $0$ and $1$. The sum of the squares of the probabilities is at most $C_M\max_QW_Q\le e^{-c/\mathsf t}$. So by the inequality of Le Cam \cite{LeCam} their joint law is the one of independent Poisson variables up to $e^{-c/\mathsf t}$, and the means are $z\abs{A_i}(1+O(\mathsf t^{1/4}))+O(e^{-c/\mathsf t})$. By (a) this is $\delta\,\#A_i$ up to $C_M\mathsf t^{1/8}$. Two Poisson laws with the means $a$ and $a'$ have at most the distance $\abs{a-a'}$. For small $T$ all errors together are at most $\zeta$.\qed
+
+
+\section{The phase with few holes is a gas of single holes, also at finite repulsion}\label{au:sec:gas}
+We show that Theorem~\ref{ab:thm:gas} holds for the Hubbard model at a large finite $U$, down to temperatures far below $J$. \emph{For a finite $U$ one has to say first what a hole is.} Every region of the insulator contains virtual pairs of an empty and a doubly occupied site, with a density of the order $U^{-2}$. This is much larger than the density of the missing electrons. So the empty sites do not show where the missing electrons are. The unitary operator $Y$ of \cite[Lemma~2.1]{Y} removes the virtual pairs. It is a product of exponentials of sums of local operators, which are small for large $U$. \emph{A hole is an empty site of the transformed state $f=Yf_{\rm eq}Y^*$.} In the original variables it is a missing electron together with the change of the virtual pairs in its neighborhood. $Y$ does not change the charge, and the total spin of a window is nearly the same before and after the transformation, see \cite[Section~7.4]{U}.
+
+\begin{theorem}\label{au:thm:gas}
+Let $d,M,\nu,\zeta,w_1,w_2$ be as in Theorem~\ref{ab:thm:gas}. There are $U_1<\infty$, $T_1>0$ and $C_M<\infty$, which depend only on these numbers, such that for $U\ge U_1$, $C_M\,T_{\min}(U)\le T\le T_1$ and $\delta$ in the range \eqref{ab:eq:range}, where $\delta_-$ is the number in \cite[Theorem~1.1]{Y}, the following holds. Let $f_{\rm eq}$ be the equilibrium state on the torus of the side $L\ge L_0(U,T)$ for which the mean density of the missing electrons is $\delta$. Then the holes of $f=Yf_{\rm eq}Y^*$ satisfy {\rm(a)}, {\rm(b)} and {\rm(c)} of Theorem~\ref{ab:thm:gas}, for a suitable number $n$ of the factors of $Y$, which depends only on $d$, $M$, $\nu$ and $T/(J+T)^{2/(d+2)}$. In {\rm(c)} $m$ is the chemical potential of the missing electrons. The density of the doubly occupied sites in $f$ is at most $\delta\,e^{-a(J,T)^{2/(d+2)}/T}$. So the density of the holes is $\delta$ up to a factor close to one.
+\end{theorem}
+The proof is the one in Section~\ref{ab:sec:gas}, with the functional $\cF_{\rm tot}^\mu$ of \cite[Section~2]{Y} in place of $\cF^\mu$. We say what has to be added. The numbers $\mu$, $M_0$, $\eta'$, $D(\mu)$, $\mathsf g$ and $\bar D$ are the ones there. (So $\bar D$ is not the number with this name in \cite[Section~2]{Y}.) But $M_1$ is now one fixed number for all steps, because the operator $Y$, and with it the meaning of a hole, depends on it. We take it at least $\bar D+1$, also for the larger range of $\mu$ that is used there for the lower bound of the density, and so large that $4M_1+3\ge(M+1)\,\mathsf a^{2/(d+2)}+2$. It depends only on $d$, $M$ and $\nu$. \emph{The errors in \cite[Section~2]{Y} that belong to a unit of volume are not allowed on the whole torus here. We need them only in a neighborhood of one point, whose size is a power of $\mathsf t^{-1}$, and there they are much smaller than all probabilities that we compare.}
+
+\emph{The numbers.} Let $\mathsf M=4M_1+4$. We take the transformation with
+\[
+ n=\Big\lceil\frac{4\mathsf M}{\mathsf t}\Big\rceil
+\]
+in place of \cite[(2.3)]{Y}. (There any larger number $n\le\min(n_*,C/\mathsf t)$ with a fixed $C$ may be taken, if $R$ is large depending on $C$.) As in the proof of \cite[Lemma~2.1(d)]{Y} this is at most $n_*$ for $T\ge C_MT_{\min}(U)$, and then all results of \cite[Sections~2 to 5]{Y} hold, with $\mathsf y\le e^{-\mathsf M/\mathsf t}$ and $(\frac23)^n\le e^{-1.6\,\mathsf M/\mathsf t}$. In this range $\frac1{\mathsf t}\le CR^{d+2}$: for $T\ge J$ we have $\frac1{\mathsf t}\le2R^d$, and otherwise $\frac1{\mathsf t}\le CU\le CR^{d+2}$. So
+\begin{equation}\label{au:eq:powers}
+ \mathsf t^{-C}\,e^{-R^{1/4}}=\epsilon,\qquad\mathsf t^{-C}\big(\tfrac23\big)^n\le e^{-\mathsf M/\mathsf t},\qquad\mathsf t^{-C}e^{-U/(4T)}\le e^{-\mathsf M/\mathsf t} ,
+\end{equation}
+the last one because $\frac U{4T}=\frac{UR^2}{4\mathsf t}$. We write $\epsilon_{\rm y}$ for numbers that are at most $e^{-\mathsf M/\mathsf t}$. The state $f$ is the minimizer of $\cF^\mu_{\rm tot}$, up to an operator whose norm goes to zero as $L\to\infty$ and that we omit. (It changes the comparison of two states with the factor $\frac1p$, and we use this only for $p\ge e^{-\mathsf M/\mathsf t}$. So for $L\ge L_0(U,T)$ it is harmless.) It commutes with $q_\Lambda$. (It does not commute with $h_\Lambda$, and this is not needed.)
+
+\subsection{The cut-off}
+$X$ is the set of the empty sites. The functions $\theta_\lambda$ of Lemma~\ref{ab:lem:labels} do not commute with the hops of the holes, with the $Z_S$ and with the $W_S$. The hops are estimated as before, since $V_{0,xy}$ moves at most one hole and has at most the norm one. By \cite[Lemma~3.3]{L}, as in \cite[(3.1)]{Y}, the operators $Z_S$ cost for the two functions $\cos\beta$ and $\sin\beta$ at most the mean of $2R^2\sum_S\norm{Z_S}(\osc_S\beta)^2$, and the $W_S$ the same with $\norm{W_S}$ and with the oscillation over all configurations that agree with $X$ outside of $S$.
+\begin{lemma}\label{au:lem:cutoff}
+For the function $\beta$ in Lemma~\ref{ab:lem:cutoff} and small $\mathsf t$ all additional prices together are at most $\epsilon\,q^2\big(\sin^2\beta(X)+e^{-2M_1/\mathsf t}\big)+\epsilon_{\rm y}$.
+\end{lemma}
+\begin{proof}
+\emph{The $Z_S$.} Let $s=\#S$ and $\alpha=\frac{qs}R$. $S$ is connected, so two of its sites have at most the distance $\frac sR$. If the holes in $S$ are moved inside of $S$, each number $e_y$ changes by a factor between $e^{-\alpha}$ and $e^\alpha$. The pairs (or, for $i=1$, the holes) that meet $S$ have at most the part $\mathsf r_S=\min\big(1,\sum_{y\in X\cap S}\mathsf r_y\big)$ of $E_i$. So $\log E_i$ changes by at most $C\alpha\,e^{2\alpha}\,\mathsf r_S$, and by at most $2\alpha$. With the bound for the derivative of $\beta$
+\[
+ (\osc_S\beta)^2\le C\alpha^2\,e^{C\alpha}\,\mathsf r_S^2\,\big(\sin^2\beta+e^{-2M_1/\mathsf t}\big),\qquad\mathsf r_S^2\le\sum_{y\in X\cap S}\mathsf r_y .
+\]
+Since $\sum_y\mathsf r_y\le2$, the sum over $S$ is at most $2R^2\cdot\frac{Cq^2}{R^2}\sup_y\sum_{S\ni y}s^2e^{Cs/R}\norm{Z_S}\le Cq^2\,\mathsf J$ times the last bracket, by \cite[(2.5)]{Y}. \emph{A set without a hole costs nothing.}
+
+\emph{The $W_S$.} The sets that meet the ball of the radius $2r_0$ around $x_0$ cost together at most $CR^2\,(r_0R)^d\,\mathsf w\le\mathsf t^{-C}(\frac23)^n$. Let the distance $r$ of $S$ from $x_0$ be larger. All holes in $S$ together contribute to $E_i$ at most $CR^dq^{-d}s\,e^{-qr}$. If $\beta$ is not zero for one of the two configurations, then $E_i\ge\frac12e^{-2q\varrho-M_1/\mathsf t}$ there, and by the choice of $r_0$ the change of $\log\max(E_i,\frac12E_0e^{-M_1/\mathsf t})$, on which alone $\beta$ depends, is at most $s\,e^{-qr/2}$. So these sets cost at most $CR^2\sum_S\norm{W_S}s^2e^{-qr}$, and this is at most $\mathsf t^{-C}(\frac23)^n$ too, because $\sup_x\sum_{S\ni x}s^2\norm{W_S}\le C(\log U)^2\,U^{-1}(\frac23)^n$ by the first bound in the proof of \cite[Lemma~2.1]{Y}.
+\end{proof}
+\emph{The doubly occupied sites} are so rare that we can cut them off sharply.
+\begin{lemma}\label{au:lem:pairs}
+For every site $x_0$ the probability of a doubly occupied site at $x_0$ in the state $f$ is at most $e^{-(\mathsf M-1)/\mathsf t}$.
+\end{lemma}
+\begin{proof}
+We use the method of Section~\ref{ab:sec:gas} for the doubly occupied sites in place of the holes. Let $\beta$ be the function in Lemma~\ref{ab:lem:cutoff} for $i=1$, $q=1$, $\varrho=0$, with $\mathsf M$ in place of $M_1$, and for the set $X'$ of the doubly occupied sites. $V_{0,xy}$ moves at most one of them, and $Z_S$ conserves their number in $S$. So the price is at most $C(\sin^2\beta+e^{-2\mathsf M/\mathsf t})+\epsilon_{\rm y}$. Let $p$ be the mean of $\sin^2\beta$, and $g$ the normalized state $\sin\beta f\sin\beta$. There is a layer as in \eqref{ab:eq:shell} for the numbers of the doubly occupied sites, with $s=\zeta_1=1$. We remove all doubly occupied sites in $\mathfrak B_{k+1}$ and the ones in the layers outside of it with the amplitude $\sin\vartheta$, where $\vartheta$ goes from $\frac\pi2$ to zero in the layers $k+2,\dots,k+6$, and replace them by an electron with spin up. The term $R^2UD_\Lambda$ gains $R^2U$ for each of them. The other terms cost at most $CR^2$ for each doubly occupied site in $\mathfrak B_{k+7}$, and $\epsilon$ for the sets $S$ with $\#S\ge\frac R2$, as in Step 2 below. The $W_S$ that meet $\mathfrak B_{k+7}$, which can also create doubly occupied sites, cost at most $\mathsf t^{-C}(\frac23)^n\le\epsilon$. The change of the charge is contained in $CR^2$. The number of the doubly occupied sites that are removed is in the mean at least one and at least one half of all of them in $\mathfrak B_{k+7}$, and the entropy of the record is at most $C\log\frac1{\mathsf t}$ for each of them. So the free energy decreases by at least $\frac12R^2U$, and $\cF_{\rm tot}^\mu(f)$ is minimal. So as in Lemma~\ref{ab:lem:compare}
+\[
+ \tfrac12R^2U\le\mathsf t\log\frac ep+C\Big(1+\frac1p\,e^{-2\mathsf M/\mathsf t}\Big)+\frac{\epsilon_{\rm y}}p .
+\]
+If $p\ge e^{-(\mathsf M-1)/\mathsf t}$, the right side is at most $\mathsf M+C$. But $R^2U\to\infty$. So $p$ is smaller, and $\sin\beta=1$ if there is a doubly occupied site at $x_0$.
+\end{proof}
+Now let $\beta$ be again the function for the holes, and $p=\langle\sin^2\beta\rangle_f$. Let $\mathfrak D$ be the ball of the radius $\mathsf t^{-3}$ around $x_0$, which contains all sets that occur in Section~\ref{ab:sec:gas}, and $\Pi$ the projection onto the states with a doubly occupied site in $\mathfrak D$. By the lemma $\langle\Pi\rangle_f\le e^{-(\mathsf M-2)/\mathsf t}$. We use the proof of Lemma~\ref{ab:lem:labels} for the three operators $\cos\beta$, $\sin\beta\,(1-\Pi)$ and $\sin\beta\,\Pi$: first the state is divided with $\cos\beta$ and $\sin\beta$, and then the second part with $\Pi$. The entropy of the third label costs at most $\mathsf t\,p\log2=\epsilon\,p$. The term $UD_\Lambda$ commutes with $\Pi$. The other terms that do not commute with it meet $\mathfrak D$, and their norms are together at most $\mathsf t^{-C}$. So the additional price is at most
+\[
+ \mathsf t^{-C}\,\langle\sin^2\beta\rangle_f^{1/2}\,\langle\Pi\rangle_f^{1/2}\le p\cdot\mathsf t^{-C}\Big(\frac{e^{-(\mathsf M-2)/\mathsf t}}p\Big)^{1/2},
+\]
+and for $p\ge e^{-M_1/\mathsf t}$ this is at most $\epsilon\,p$. We replace only the second part of the state. So Lemma~\ref{ab:lem:compare} holds for $p\ge e^{-M_1/\mathsf t}$ and for the normalized state
+\begin{equation}\label{au:eq:g}
+ g\ \text{ proportional to }\ (1-\Pi)\sin\beta\,f\,\sin\beta\,(1-\Pi),
+\end{equation}
+with an additional error $\epsilon$ on the right side, because $\langle\sin^2\beta\,(1-\Pi)\rangle_f$ is $p$ up to a factor $1-\epsilon$, and $\epsilon_{\rm y}\le\epsilon\,p$. \emph{In $g$ there is no doubly occupied site in $\mathfrak D$.}
+
+\subsection{Emptying a neighborhood}
+All operations in Steps 1 to 4 of Section~\ref{ab:sec:gas} act in $\mathfrak D$. The operators $W_S$ that meet $\mathfrak D$ cost at most $\mathsf t^{-C}(\frac23)^n\le\epsilon$ in each step, and the mean values of the other ones do not change: they commute with the operations. So we may omit them. The terms with $Z_S$ are estimated in the following way. We use that
+\begin{equation}\label{au:eq:long}
+ R^2\sup_x\sum_{S\ni x}\norm{Z_S}\le CR^{-d},\qquad R^2\sup_x\sum_{S\ni x,\ \#S\ge R/2}\norm{Z_S}\le e^{-R^{1/2}},
+\end{equation}
+and that $Z_S$ conserves $h_S$. By \eqref{au:eq:powers} all sets with $\#S\ge\frac R2$ that meet $\mathfrak D$ cost at most $\epsilon$ together, for all operations. \emph{So we need only sets that are shorter than one half of the unit of length.}
+
+\emph{Step 2.} The removal of the holes in the layers changes the mean value of $Z_S$ only if $S$ meets one of the layers $k+1,\dots,k+7$ and if there is a hole in $S$, before the removal. This hole lies in the layers $k,\dots,k+8$. So by \eqref{au:eq:long} these terms cost at most $CR^{-d}$ for each hole in $\mathfrak B_{k+8}$. We choose $k$ such that \eqref{ab:eq:shell} holds with $k+8$ in place of $k+7$. Then these terms are contained in $\epsilon\langle N\rangle$.
+
+\emph{Step 3.} The $Z_S$ cost for the labels at most the mean of $2R^2\sum_S\norm{Z_S}\sum_Q(\osc_S\beta_Q)^2$. For a short set with a hole this is at most $CR^2\norm{Z_S}(\#S)^4(sR)^{-2}$, because at most $\#S$ holes are moved by at most $\#S$ steps, and only a bounded number of cubes is concerned. So they cost at most $C\,\mathsf J$ for each hole, by \cite[(2.5)]{Y}.
+
+\emph{Step 4.} The functional \eqref{v:eq:FK} is replaced by the one of \cite[Lemma~4.1]{Y}, with $\mu$ in place of $\kappa$. It contains the $Z_S$ with $S\subset K$, and $\mathsf a_U$ in place of $\mathsf a$. The sets $S$ that meet $K$ and are not contained in it contain a site at the surface of $K$. By \eqref{au:eq:long} they cost at most $CR^{-d}\,\#\partial K\le C_sR^{-1}$ for each cube of $K$, for $g_\lambda$ and for $g_\lambda'$. In $g_\lambda'$ the spins on $K$ are in the equilibrium state that belongs to $\mathsf A(K)$ in \cite[Section~2]{Y}, and by \cite[Lemma~2.3]{Y}, for tori whose side goes to infinity, it has at most the free energy $C_sR^{-1}\cdot\#\{Q\subset K\}$. So \eqref{ab:eq:gain} holds.
+
+\subsection{The prices, the density and the ball}
+\emph{Lemma~\ref{ab:lem:component}.} (a) We fill a large torus with $\mathsf N$ copies as there, and use the state $f_0$ of \cite[Lemma~2.3]{Y} outside of them. The product has no doubly occupied sites. By \cite[Lemma~2.2]{Y} its functional $\cF^{\mu_{\rm c}}$ is at least $-(\mathsf P(\mu_{\rm c})+\mathsf y+o(1))V$, and $\mathsf P(\mu_{\rm c})\le e^{-c/\mathsf t}$ by \cite[Theorem~4.3]{Y}. The volume of one box is at most $\mathsf t^{-C}$. The sets $S$ that meet a copy and its complement contain a site at the surface of the copy. So they cost at most $CR^{-d}\,\#\partial K\le\epsilon\,n$ for each copy. The rest is the same. (b) follows from the proof of \cite[Lemma~4.1]{Y}, for each fixed number $n\le n_2$ of holes and with $Cn_2$ in place of the number of the cubes there. So Proposition~\ref{ab:prop:gain} holds.
+
+\emph{Proposition~\ref{ab:prop:density}.} The upper bounds follow as before for $p\ge e^{-M_1/\mathsf t}$, and there is nothing to show for smaller $p$. The derivative of $\mathsf P_L$ is the charge in a unit of volume. By Lemma~\ref{au:lem:pairs} it differs from the density $\rho$ of the holes by at most $R^de^{-(\mathsf M-1)/\mathsf t}$, and this is much smaller than all other numbers in the proof, since $\mathsf M\ge4M_1$ and $M_1\ge\bar D$. The lower bound for $\mathsf P_L(\mu)$ is shown in the proof of \cite[Proposition~5.2]{Y}, for $n=1$ and with $\mu$ in place of $\mu_{\rm c}$. For the upper bound far below the transition we need Lemma~\ref{w:lem:far}. For states without doubly occupied sites the $Z_S$ with a hole in $S$ cost at most $CR^{-d}$ for each hole, and $\mathsf A(\Lambda\setminus X)\le\mathsf A(\Lambda)+C\,\mathsf J\,\#X$. So with \cite[Lemma~2.2]{Y} $\mathsf P(-\mathsf m)\le e^{-(\mathsf m-\epsilon)/\mathsf t}+\mathsf y$ for $0\le\mathsf m\le2\kappa$. This range is too small, because \cite[Lemma~2.2]{Y} is stated for $\abs\mu\le2\kappa+1$. But its proof holds for all $\abs\mu\le R^2U/8$, since $\mu$ occurs there only in the term $-\mu\langle q_\Lambda\rangle=-\mu\langle h_\Lambda\rangle+\mu\langle D_\Lambda\rangle$. So we get this bound for all $\mathsf m$ that we need. The proofs of (a) and (c) are then the same as there, with $\delta_-$ from \cite[Theorem~1.1(b)]{Y}.
+
+\emph{Lemma~\ref{ab:lem:lattice}.} There are one hole and a bounded volume in $K$. So the $Z_S$ and the change from $\mathsf a_U$ to $\mathsf a$ contribute at most $\epsilon$ to the functional, as in the proof of \cite[Lemma~4.1]{Y}, and the lemma holds. In the proof of (b) the event $\mathsf B$ is a function of the holes and of the total spins of windows in $\mathfrak D$. It commutes with $\Pi$, and $\Prob_f(\mathsf B)\le p\,\Prob_g(\mathsf B)+\langle\Pi\rangle_f$, where the last term is at most $\epsilon\,p$. So (b) follows as there. The last claim of the theorem is Lemma~\ref{au:lem:pairs}, since $\mathsf M-1\ge(M+1)\,\mathsf a^{2/(d+2)}+2$ by the choice of $M_1$ and $\delta\ge e^{-M\mathsf a^{2/(d+2)}/\mathsf t}$.\qed
+
+\emph{Remark.} With \cite[Section~7.4]{U} the statement on the spins in \eqref{ab:eq:dressed} can be transferred to the original variables: the operators $Y^*\boldsymbol S_WY-\boldsymbol S_W$ have at most the norm $\frac CU(w_1R)^{d-1}$, which is an $\epsilon$, for each window.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AizenmanLieb} M. Aizenman and E. H. Lieb, Magnetic properties of some itinerant-electron systems at $T>0$, Phys. Rev. Lett. \textbf{65} (1990), 1470--1473.
+\bibitem{Berezin} F. A. Berezin, Convex operator functions, Math. USSR Sb. \textbf{17} (1972), 269--277.
+\bibitem{BrothersZiemer} J. E. Brothers and W. P. Ziemer, Minimal rearrangements of Sobolev functions, J. Reine Angew. Math. \textbf{384} (1988), 153--179.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{FLP} R. L. Frank, S. Larson and P. Pfeiffer, Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian, J. Spectr. Theory \textbf{16} (2026), 243--270, arXiv:2502.02388.
+\bibitem{GJL} Z. Gan, R. Jiang and F. Lin, Improved Berezin--Li--Yau inequality and Kr\"oger inequality and consequences, preprint, 2025, arXiv:2507.20330.
+\bibitem{II} D. Goel, Splitting into two magnetic phases minimizes the 3D Hubbard doping energy to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25583913.
+\bibitem{III} D. Goel, Splitting into two magnetic phases minimizes the Hubbard doping energy in two dimensions to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25584890.
+\bibitem{VI} D. Goel, Strong enough repulsion gathers any fixed number of holes in the Hubbard model into one connected ferromagnetic region, preprint, December 2026, doi:10.5281/zenodo.25587909.
+\bibitem{J} D. Goel, Light doping splits the 3D $t$-$J$ model into hole-free and hole-rich phases at every fixed weak exchange, preprint, December 2026, doi:10.5281/zenodo.25595349.
+\bibitem{L} D. Goel, Light doping splits the Hubbard model at every fixed strong repulsion $U$ into two phases, up to energies smaller than every power of $1/U$, preprint, December 2026, doi:10.5281/zenodo.25595529.
+\bibitem{U} D. Goel, Near half filling, the motion of the holes separates the strongly repulsive Hubbard model into two phases at low positive temperature, even at infinite repulsion, preprint, December 2026, doi:10.5281/zenodo.25606440.
+\bibitem{W} D. Goel, Heating first separates the lightly doped Hubbard model at infinite repulsion into two phases, then dissolves the hole-rich one, preprint, December 2026, doi:10.5281/zenodo.25607654.
+\bibitem{Y} D. Goel, Heating widens the two-phase region of the lightly doped Hubbard model at every fixed strong repulsion, preprint, December 2026, doi:10.5281/zenodo.25608619.
+\bibitem{HSU} H. Hess, R. Schrader and D. A. Uhlenbrock, Domination of semigroups and generalization of Kato's inequality, Duke Math. J. \textbf{44} (1977), 893--904.
+\bibitem{Kagan} M. Yu. Kagan, K. I. Kugel and A. L. Rakhmanov, Electronic phase separation: recent progress in the old problem, Phys. Rep. \textbf{916} (2021), 1--105.
+\bibitem{KVW} H. Kova\v r\'ik, S. Vugalter and T. Weidl, Two dimensional Berezin--Li--Yau inequalities with a correction term, Comm. Math. Phys. \textbf{287} (2009), 959--981.
+\bibitem{Krivoglaz} M. A. Krivoglaz, Fluctuon states of electrons, Sov. Phys. Usp. \textbf{16} (1974), 856--877.
+\bibitem{LW} A. Laptev and T. Weidl, Sharp Lieb--Thirring inequalities in high dimensions, Acta Math. \textbf{184} (2000), 87--111.
+\bibitem{LeCam} L. Le Cam, An approximation theorem for the Poisson binomial distribution, Pacific J. Math. \textbf{10} (1960), 1181--1197.
+\bibitem{Lebrat} M. Lebrat, M. Xu, L. H. Kendrick, A. Kale, Y. Gang, P. Seetharaman, I. Morera, E. Khatami, E. Demler and M. Greiner, Observation of Nagaoka polarons in a Fermi--Hubbard quantum simulator, Nature \textbf{629} (2024), 317--322.
+\bibitem{LY} P. Li and S. T. Yau, On the Schr\"odinger equation and the eigenvalue problem, Comm. Math. Phys. \textbf{88} (1983), 309--318.
+\bibitem{Luttinger} J. M. Luttinger, Generalized isoperimetric inequalities, J. Math. Phys. \textbf{14} (1973), 586--593.
+\bibitem{Melas} A. D. Melas, A lower bound for sums of eigenvalues of the Laplacian, Proc. Amer. Math. Soc. \textbf{131} (2003), 631--636.
+\bibitem{MoreraDemler} I. Morera and E. Demler, Itinerant magnetism and magnetic polarons in the triangular lattice Hubbard model, preprint, February 2024, arXiv:2402.14074.
+\bibitem{Nagaoka} Y. Nagaoka, Ferromagnetism in a narrow, almost half-filled $s$ band, Phys. Rev. \textbf{147} (1966), 392--405.
+\bibitem{Thouless} D. J. Thouless, Exchange in solid $^3$He and the Heisenberg Hamiltonian, Proc. Phys. Soc. \textbf{86} (1965), 893--904.
+\bibitem{WangXie} Y. Wang and H. Xie, Improved Berezin--Li--Yau bounds for Dirichlet eigenvalues via Fourier coupling and frequency concentration, preprint, November 2026, arXiv:2611.01741.
+\bibitem{Weidl} T. Weidl, Improved Berezin--Li--Yau inequalities with a remainder term, in: Spectral Theory of Differential Operators, Amer. Math. Soc. Transl. Ser. 2 \textbf{225} (2008), 253--263, arXiv:0711.4925.
+\bibitem{WA} S. R. White and I. Affleck, Density matrix renormalization group analysis of the Nagaoka polaron in the two-dimensional $t$-$J$ model, Phys. Rev. B \textbf{64} (2001), 024411.
+\end{thebibliography}
+\end{document}
